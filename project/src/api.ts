@@ -61,10 +61,13 @@ export interface VerifyPaymentResponse {
   errors?: Record<string, string[]>;
 }
 
-export function createOrder() {
+/** The form details go into the Razorpay order (notes), so the backend's
+ *  Razorpay webhook can save the registration even if the browser closes
+ *  before verify-payment is called. */
+export function createOrder(registration_data: RegistrationData) {
   return safe<CreateOrderResponse>("/create-order/", {
     method: "POST",
-    body: JSON.stringify({}),
+    body: JSON.stringify({ registration_data }),
   });
 }
 

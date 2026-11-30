@@ -448,7 +448,7 @@ export default function Masterclass() {
         return;
       }
 
-      const [order, orderError] = await createOrder();
+      const [order, orderError] = await createOrder(registrationData);
       if (orderError || !order) {
         setError(orderError || "Could not create order. Please try again.");
         setLoading(false);
