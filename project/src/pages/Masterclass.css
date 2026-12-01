@@ -2972,3 +2972,44 @@ html {
   display: block;
   margin: 0 auto;
 }
+
+.mc-siri-section .mc-siri-copy {
+  background: #0c2b4a !important;
+  padding: 25px;
+  border-radius: 14px;
+  color: #ffffff !important;
+}
+
+.mc-siri-section .mc-siri-copy h3 {
+  color: #e2b83f !important;
+}
+
+.mc-siri-section .mc-siri-copy p {
+  color: #ffffff !important;
+}
+
+/* Keep SIRI logo background white */
+
+.mc-siri-section .mc-siri-visual {
+  background: #ffffff !important;
+  border-radius: 14px;
+  padding: 20px;
+}
+/* Full Agenda text color */
+
+.mc-agenda,
+.mc-agenda * {
+  color: #0c2b4a !important;
+}
+
+.mc-agenda h2,
+.mc-agenda h3,
+.mc-agenda h4 {
+  color: #0c2b4a !important;
+}
+
+.mc-agenda p,
+.mc-agenda span,
+.mc-agenda li {
+  color: #0c2b4a !important;
+}
