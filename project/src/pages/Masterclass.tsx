@@ -16,9 +16,6 @@ const initialForm: RegistrationData = {
   name: "",
   email: "",
   phone: "",
-  company_email: "",
-  pin_code: "",
-  company_name: "",
 };
 
 const facts = [
@@ -224,7 +221,6 @@ export default function Masterclass() {
   }
 
   function validate(): string | null {
-    // Required fields
     if (!form.name.trim()) return "Please enter your name.";
 
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
@@ -235,21 +231,10 @@ export default function Masterclass() {
       return "Please enter a valid 10-digit phone number.";
     }
 
-    // Optional fields: only checked if the user filled them in
-    const companyEmail = form.company_email?.trim() || "";
-    if (companyEmail && !/^\S+@\S+\.\S+$/.test(companyEmail)) {
-      return "Please enter a valid company email, or leave it blank.";
-    }
-
-    const pin = form.pin_code?.trim() || "";
-    if (pin && !/^\d{6}$/.test(pin)) {
-      return "Pin code must be 6 digits, or leave it blank.";
-    }
-
     return null;
   }
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
 
@@ -263,41 +248,88 @@ export default function Masterclass() {
     setLoading(true);
 
     try {
-      const registrationData: RegistrationData = {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
+      const scriptLoaded = await loadRazorpayScript();
 
-        // Optional fields
-        company_email: form.company_email?.trim() || "",
-        pin_code: form.pin_code?.trim() || "",
-        company_name: form.company_name?.trim() || "",
-      };
-
-      // NOTE: mock payment values below. Replace with the real
-      // createOrder + Razorpay checkout flow before going live.
-      const [result, verifyError] = await verifyPayment({
-        razorpay_order_id: "order_mock_123",
-        razorpay_payment_id: `pay_mock_${Date.now()}`,
-        razorpay_signature: "mock_signature",
-        registration_data: registrationData,
-      });
-
-      if (verifyError || !result || result.success !== true) {
-        setError(verifyError || "Registration failed. Please try again.");
+      if (!scriptLoaded) {
+        setError(
+          "Could not load payment gateway. Please check your connection and try again."
+        );
+        setLoading(false);
         return;
       }
 
-      setShowSuccess(true);
-      setForm(initialForm);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again."
-      );
-    } finally {
+      const [order, orderError] = await createOrder();
+
+      if (orderError || !order) {
+        setError(orderError || "Could not create order. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      const razorpay = new (window as any).Razorpay({
+        key: order.key,
+        amount: order.amount,
+        currency: "INR",
+        name: "Smart Manufacturing & AI Masterclass 2026",
+        description: "Live Masterclass Registration",
+        order_id: order.order_id,
+
+        prefill: {
+          name: form.name,
+          email: form.email,
+          contact: form.phone,
+        },
+
+        theme: {
+          color: "#203f78",
+        },
+
+        handler: async (response: any) => {
+          try {
+            const [result, verifyError] = await verifyPayment({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              registration_data: form,
+            });
+
+            setLoading(false);
+
+            if (verifyError || !result?.success) {
+              setError(
+                verifyError ||
+                  result?.message ||
+                  "Payment verification failed. Please contact support."
+              );
+              return;
+            }
+
+            setShowSuccess(true);
+            setForm(initialForm);
+          } catch {
+            setLoading(false);
+            setError(
+              "Payment verification could not be completed. Please contact support."
+            );
+          }
+        },
+
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+          },
+        },
+      });
+
+      razorpay.on("payment.failed", () => {
+        setLoading(false);
+        setError("Payment failed. Please try again.");
+      });
+
+      razorpay.open();
+    } catch {
       setLoading(false);
+      setError("Something went wrong. Please try again.");
     }
   }
 
@@ -310,6 +342,7 @@ export default function Masterclass() {
 
       <div className="mc-shell">
         <div className="mc-content">
+
           {/* HEADER */}
           <header className="mc-topbar">
             <div className="mc-topbar-copy">
@@ -320,7 +353,9 @@ export default function Masterclass() {
 
               <h1 className="mc-title">
                 Smart Manufacturing{" "}
-                <span className="mc-title-accent">&amp; AI Masterclass</span>
+                <span className="mc-title-accent">
+                  &amp; AI Masterclass
+                </span>
               </h1>
 
               <p className="mc-subtitle">
@@ -343,365 +378,126 @@ export default function Masterclass() {
               </div>
               <div>
                 <dt>Fee</dt>
-                <dd>
-                  ₹4,999 <small>+ GST</small>
-                </dd>
+                <dd>₹4,999 <small>+ GST</small></dd>
               </div>
             </dl>
           </header>
 
-          {/* TRAINER */}
-          <div className="mc-speaker">
-            <div className="mc-photo-ring">
-              <div className="mc-photo-inner">
-                {!imgError && (
-                  <img
-                    src={kapimage}
-                    alt="Kapil Khurana"
-                    className="mc-speaker-img"
-                    onError={() => setImgError(true)}
-                  />
-                )}
+    {/* TWO COLUMN AGENDA */}
+<section className="mc-agenda">
 
-                {imgError && (
-                  <div className="mc-photo-fallback">
-                    <svg
-                      width="28"
-                      height="28"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="rgba(32,63,120,0.35)"
-                      strokeWidth="1.2"
-                    >
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                      <circle cx="12" cy="7" r="4" />
-                    </svg>
-                  </div>
-                )}
-              </div>
-            </div>
+  <div className="mc-agenda-head">
+    <span className="mc-agenda-label">MASTERCLASS 2026</span>
 
-            <div className="mc-speaker-text">
-              <span className="mc-speaker-role">Your Trainer</span>
-              <h2 className="mc-speaker-name">Kapil Khurana</h2>
-              <p className="mc-speaker-meta">
-                Certified SIRI Assessor (CSA)
-                <br />
-                Author – Digital Revolution: Industry 4.0 &amp; IIoT
-                <br />
-                25+ Years of Industry Experience
-              </p>
-            </div>
+    <h2 className="mc-section-title">
+      FULL <span>AGENDA</span>
+    </h2>
 
-            <div className="mc-speaker-tags">
-              <span>Industrial Automation</span>
-              <span>Smart Manufacturing</span>
-              <span>Digital Transformation</span>
-            </div>
-          </div>
+    <div className="mc-agenda-heading-line"></div>
+  </div>
 
-          {/* AGENDA */}
-          <section id="agenda" className="mc-agenda">
-            <div className="mc-agenda-head">
-              <div className="mc-agenda-heading">
-                <h2 className="mc-section-title">Full-Day Agenda</h2>
-                <span className="mc-agenda-summary">
-                  {agendaTotal.time} · {agendaTotal.section} · {agendaTotal.learn}
-                </span>
-              </div>
+  <div className="mc-agenda-columns">
 
-              <div className="mc-legend">
-                <span>
-                  <i className="mc-legend-swatch mc-legend-swatch--live" />
-                  Live demo / hands-on
-                </span>
-                <span>
-                  <i className="mc-legend-swatch mc-legend-swatch--break" />
-                  Break
-                </span>
-              </div>
-            </div>
+    {agendaBlocks.map((block) => (
+      <div className="mc-agenda-column" key={block.label}>
 
-            <div className="mc-agenda-cols">
-              {agendaBlocks.map((block) => (
-                <div key={block.label} className="mc-agenda-block">
-                  <div className="mc-agenda-block-head">
-                    <span>{block.label}</span>
-                    <span className="mc-agenda-block-range">{block.range}</span>
-                  </div>
-
-                  <ol className="mc-agenda-list">
-                    {block.items.map((item) =>
-                      item.kind === "break" ? (
-                        <li key={item.start} className="mc-agenda-break">
-                          <span>
-                            {item.section} · {item.start}–{item.end}
-                          </span>
-                        </li>
-                      ) : (
-                        <li
-                          key={item.start}
-                          className={`mc-agenda-item${
-                            item.kind === "live" ? " mc-agenda-item--live" : ""
-                          }`}
-                        >
-                          <span className="mc-agenda-time">
-                            <b>{item.start}</b>
-                            <small>{item.end}</small>
-                          </span>
-
-                          <div className="mc-agenda-body">
-                            <div className="mc-agenda-session">{item.section}</div>
-                            <div className="mc-agenda-coverage">{item.learn}</div>
-                          </div>
-                        </li>
-                      )
-                    )}
-                  </ol>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ABOUT SIRI */}
-          <section
-            className="mc-feature-section mc-siri-section"
-            aria-labelledby="mc-siri-title"
-          >
-            <div className="mc-feature-heading">
-              <span className="mc-feature-eyebrow">INDUSTRY 4.0</span>
-              <h2 id="mc-siri-title" className="mc-section-title">
-                About SIRI
-              </h2>
-              <p>
-                Understand where your manufacturing organization stands on its
-                Industry 4.0 journey and discover a structured path towards
-                digital transformation.
-              </p>
-            </div>
-
-            <div className="mc-siri-layout">
-              <div
-                className="mc-siri-visual"
-                aria-label="Smart Industry Readiness Index"
-              >
-                <div className="mc-siri-brand">
-                  <div className="mc-siri-mark" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="mc-siri-logo-text">
-                    <strong>SMART</strong>
-                    <strong>INDUSTRY</strong>
-                    <strong>READINESS</strong>
-                    <strong>INDEX</strong>
-                  </div>
-                </div>
-
-                <p className="mc-siri-tagline">
-                  CATALYSING THE TRANSFORMATION OF MANUFACTURING
-                </p>
-                <span className="mc-siri-certified">Certified Framework</span>
-              </div>
-
-              <div className="mc-siri-copy">
-                <h3>What is SIRI?</h3>
-                <p>
-                  The Smart Industry Readiness Index (SIRI) is a comprehensive
-                  framework developed to help organizations assess their
-                  Industry 4.0 readiness. It provides a structured approach to
-                  evaluate and improve manufacturing capabilities in the digital
-                  age.
-                </p>
-
-                <div className="mc-feature-points">
-                  <div className="mc-feature-point">
-                    <span className="mc-point-icon" aria-hidden="true">✓</span>
-                    <div>
-                      <h4>Assessment Framework</h4>
-                      <p>
-                        Systematic evaluation of digital transformation
-                        readiness across multiple dimensions.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mc-feature-point">
-                    <span className="mc-point-icon" aria-hidden="true">✓</span>
-                    <div>
-                      <h4>Global Standard</h4>
-                      <p>
-                        Internationally recognized benchmark for Industry 4.0
-                        adoption.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mc-feature-point">
-                    <span className="mc-point-icon" aria-hidden="true">✓</span>
-                    <div>
-                      <h4>Continuous Improvement</h4>
-                      <p>
-                        Roadmap for progressive enhancement of smart
-                        manufacturing capabilities.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mc-assessor-card">
-              <div className="mc-assessor-icon" aria-hidden="true">✦</div>
-
-              <div className="mc-assessor-copy">
-                <span className="mc-feature-eyebrow">CERTIFIED EXPERTISE</span>
-                <h3>Kapil Khurana</h3>
-                <h4>Founder &amp; Director</h4>
-
-                <div className="mc-assessor-credential">
-                  <strong>SIRI Certified Assessor (CSA) | IIT Delhi</strong>
-                  <p>
-                    Certified in Smart Industry Readiness Index Assessment and
-                    Implementation.
-                  </p>
-                </div>
-
-                <p className="mc-assessor-description">
-                  As a SIRI certified professional, Kapil Khurana brings
-                  extensive expertise in Industry 4.0 transformation and smart
-                  manufacturing implementations. His certification demonstrates
-                  a deep understanding of digital readiness assessment
-                  frameworks and strategic implementation methodologies.
-                </p>
-
-                <ul className="mc-assessor-benefits">
-                  <li>Leading digital transformation initiatives</li>
-                  <li>Driving Industry 4.0 adoption strategies</li>
-                  <li>Expertise in smart manufacturing excellence</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* DIGITAL REVOLUTION BOOK */}
-          <section
-            className="mc-feature-section mc-book-section"
-            aria-labelledby="mc-book-title"
-          >
-            <div className="mc-book-layout">
-              <div
-                className="mc-book-visual-wrap"
-                aria-label="Digital Revolution book artwork"
-              >
-                <span className="mc-book-new">NEW</span>
-
-                <img
-                  src={bookImage}
-                  alt="Digital Revolution: Industry 4.0 & Industrial IoT by Kapil Khurana, front cover and spine"
-                  className="mc-book-img"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <div className="mc-book-content">
-                <span className="mc-feature-eyebrow">FEATURED BOOK</span>
-
-                <h2 id="mc-book-title">
-                  Book <em>“Digital Revolution”</em>
-                </h2>
-
-                <h3 className="mc-book-industry">Industry 4.0</h3>
-
-                <p className="mc-book-byline">
-                  by <strong>Kapil Khurana</strong>
-                  <span>•</span>
-                  Technoviz Automation
-                </p>
-
-                <p className="mc-book-description">
-                  Navigate the digital transformation reshaping our world. From
-                  workplace evolution to global connectivity, discover
-                  strategies to harness innovation while addressing the
-                  challenges of technological disruption.
-                </p>
-
-                <div className="mc-book-topics">
-                  <div className="mc-book-topic">
-                    <span className="mc-book-topic-icon" aria-hidden="true">✧</span>
-                    <div>
-                      <h4>Digital Transformation</h4>
-                      <p>Navigate the digital age</p>
-                    </div>
-                  </div>
-
-                  <div className="mc-book-topic">
-                    <span className="mc-book-topic-icon" aria-hidden="true">⌑</span>
-                    <div>
-                      <h4>Cyber Security</h4>
-                      <p>Protect your digital assets</p>
-                    </div>
-                  </div>
-
-                  <div className="mc-book-topic">
-                    <span className="mc-book-topic-icon" aria-hidden="true">⚙</span>
-                    <div>
-                      <h4>Industrial Automation</h4>
-                      <p>Future of manufacturing</p>
-                    </div>
-                  </div>
-
-                  <div className="mc-book-topic">
-                    <span className="mc-book-topic-icon" aria-hidden="true">↗</span>
-                    <div>
-                      <h4>Industry Evolution</h4>
-                      <p>Stay ahead of trends</p>
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  className="mc-book-cta"
-                  href="https://www.amazon.in/Digital-Revolution-Technology-Integration-Industrial/dp/B0D6YGJ1RR"
-                >
-                  Get Your Copy <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="mc-book-stats">
-              <div className="mc-book-stat">
-                <span className="mc-book-stat-icon" aria-hidden="true">☆</span>
-                <div>
-                  <strong>4.8/5</strong>
-                  <small>Rating</small>
-                </div>
-              </div>
-
-              <div className="mc-book-stat">
-                <span className="mc-book-stat-icon" aria-hidden="true">♧</span>
-                <div>
-                  <strong>10K+</strong>
-                  <small>Readers</small>
-                </div>
-              </div>
-
-              <div className="mc-book-stat">
-                <span className="mc-book-stat-icon" aria-hidden="true">♙</span>
-                <div>
-                  <strong>Bestseller</strong>
-                  <small>Status</small>
-                </div>
-              </div>
-            </div>
-          </section>
+        <div className="mc-agenda-column-title">
+          <h3>{block.label} Agenda</h3>
+          <span>{block.range}</span>
         </div>
+
+        <div className="mc-agenda-session-list">
+
+          {block.items.map((item) => (
+            <div
+              className={`mc-agenda-session ${
+                item.kind === "live"
+                  ? "is-live"
+                  : item.kind === "break"
+                  ? "is-break"
+                  : ""
+              }`}
+              key={`${block.label}-${item.start}-${item.section}`}
+            >
+
+              <div className="mc-agenda-session-heading">
+                <span>{item.section}</span>
+
+                <span className="mc-agenda-time">
+                  {item.start} – {item.end}
+                </span>
+              </div>
+
+              {item.learn && (
+                <div className="mc-agenda-session-details">
+                  {item.learn}
+                </div>
+              )}
+
+            </div>
+          ))}
+
+        </div>
+      </div>
+    ))}
+
+  </div>
+
+</section>  
+        </div> {/* CLOSE mc-content */}
 
         {/* REGISTRATION */}
         <aside className="mc-side">
+      
+{/* TRAINER PROFILE */}
+<div className="mc-speaker">
+
+  {/* TRAINER PHOTO */}
+  <div className="mc-photo-ring">
+    <div className="mc-photo-inner">
+
+      {!imgError && (
+        <img
+          src={kapimage}
+          alt="Kapil Khurana"
+          className="mc-speaker-img"
+          onError={() => setImgError(true)}
+        />
+      )}
+
+      {imgError && (
+        <div className="mc-photo-fallback">
+          <span>KK</span>
+        </div>
+      )}
+
+       </div>
+  </div>
+
+  {/* TRAINER DETAILS */}
+  <div className="mc-speaker-text">
+    <span className="mc-speaker-role">Your Trainer</span>
+
+    <h2 className="mc-speaker-name">
+      Kapil Khurana
+    </h2>
+
+    <p className="mc-speaker-meta">
+      Certified SIRI Assessor (CSA)<br />
+      Author – Digital Revolution: Industry 4.0 &amp; IIoT<br />
+      25+ Years of Industry Experience
+    </p>
+  </div>
+
+  {/* TRAINER TAGS */}
+  <div className="mc-speaker-tags">
+    <span>Industrial Automation</span>
+    <span>Smart Manufacturing</span>
+    <span>Digital Transformation</span>
+  </div>
+
+</div>
+
           <div id="register" className="mc-register">
             <div className="mc-register-head">
               <span className="mc-eyebrow">Registration</span>
@@ -719,7 +515,7 @@ export default function Masterclass() {
               ))}
             </ul>
 
-            <form onSubmit={handleSubmit} className="mc-form" noValidate>
+            <form onSubmit={handleSubmit} className="mc-form">
               <div className="mc-form-fields">
                 <label className="mc-field">
                   <span className="mc-field-label">Full Name</span>
@@ -753,55 +549,12 @@ export default function Masterclass() {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="10-digit mobile"
-                    inputMode="numeric"
-                    disabled={loading}
-                  />
-                </label>
-
-                <label className="mc-field">
-                  <span className="mc-field-label">Company Email (Optional)</span>
-                  <input
-                    type="email"
-                    name="company_email"
-                    value={form.company_email || ""}
-                    onChange={handleChange}
-                    placeholder="Company email (optional)"
-                    disabled={loading}
-                  />
-                </label>
-
-                <label className="mc-field">
-                  <span className="mc-field-label">Pin Code (Optional)</span>
-                  <input
-                    type="text"
-                    name="pin_code"
-                    value={form.pin_code || ""}
-                    onChange={handleChange}
-                    placeholder="6-digit pin code (optional)"
-                    inputMode="numeric"
-                    maxLength={6}
-                    disabled={loading}
-                  />
-                </label>
-
-                <label className="mc-field">
-                  <span className="mc-field-label">Company Name (Optional)</span>
-                  <input
-                    type="text"
-                    name="company_name"
-                    value={form.company_name || ""}
-                    onChange={handleChange}
-                    placeholder="Company name (optional)"
                     disabled={loading}
                   />
                 </label>
               </div>
 
-              {error && (
-                <p className="mc-error" role="alert">
-                  {error}
-                </p>
-              )}
+              {error && <p className="mc-error" role="alert">{error}</p>}
 
               <button type="submit" disabled={loading} className="mc-cta">
                 {loading
@@ -809,11 +562,13 @@ export default function Masterclass() {
                   : "Secure My Seat — ₹4,999 + GST"}
               </button>
 
-              <p className="mc-secure-note">Secure payment via Razorpay</p>
+              <p className="mc-secure-note">
+                Secure payment via Razorpay
+              </p>
             </form>
           </div>
 
-          {/* CLIENT LOGO SLIDER */}
+          {/* CLIENT LOGO SLIDER - UNCHANGED */}
           <section className="mc-client-logos" aria-label="Our trusted clients">
             <h2 className="mc-client-logos-title">Our Trusted Clients</h2>
 
@@ -842,6 +597,236 @@ export default function Masterclass() {
           </section>
         </aside>
       </div>
+      {/* ABOUT SIRI */}
+<section
+  className="mc-feature-section mc-siri-section"
+  aria-labelledby="mc-siri-title"
+>
+  <div className="mc-feature-heading">
+    
+    <h2 id="mc-siri-title" className="mc-section-title">
+      About SIRI
+    </h2>
+    <p>
+      Understand where your manufacturing organization stands on its
+      Industry 4.0 journey and discover a structured path towards
+      digital transformation.
+    </p>
+  </div>
+
+  
+  <div className="mc-siri-layout">
+
+    <div
+      className="mc-siri-visual"
+      aria-label="Smart Industry Readiness Index"
+    >
+      <img
+       src="/siri-logo.jpg"
+        alt="Smart Industry Readiness Index official logo"
+        className="mc-siri-logo-image"
+      />
+    </div>
+
+    <div className="mc-siri-copy">
+      <h3>What is SIRI?</h3>
+      <p>
+        The Smart Industry Readiness Index (SIRI) is a comprehensive
+        framework developed to help organizations assess their
+        Industry 4.0 readiness. It provides a structured approach to
+        evaluate and improve manufacturing capabilities in the digital
+        age.
+      </p>
+
+      <div className="mc-feature-points">
+        <div className="mc-feature-point">
+          <span className="mc-point-icon" aria-hidden="true">✓</span>
+          <div>
+            <h4>Assessment Framework</h4>
+            <p>
+              Systematic evaluation of digital transformation
+              readiness across multiple dimensions.
+            </p>
+          </div>
+        </div>
+
+        <div className="mc-feature-point">
+          <span className="mc-point-icon" aria-hidden="true">✓</span>
+          <div>
+            <h4>Global Standard</h4>
+            <p>
+              Internationally recognized benchmark for Industry 4.0
+              adoption.
+            </p>
+          </div>
+        </div>
+
+        <div className="mc-feature-point">
+          <span className="mc-point-icon" aria-hidden="true">✓</span>
+          <div>
+            <h4>Continuous Improvement</h4>
+            <p>
+              Roadmap for progressive enhancement of smart
+              manufacturing capabilities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div className="mc-assessor-card">
+    <div className="mc-assessor-icon" aria-hidden="true"></div>
+
+    <div className="mc-assessor-copy">
+      <h3>Kapil Khurana</h3>
+      <h4>Founder &amp; Director</h4>
+
+      <div className="mc-assessor-credential">
+        <strong>SIRI Certified Assessor (CSA) | IIT Delhi</strong>
+        <p>
+          Certified in Smart Industry Readiness Index Assessment and
+          Implementation.
+        </p>
+      </div>
+
+      <p className="mc-assessor-description">
+  As a SIRI certified professional, Kapil Khurana brings
+  extensive expertise in Industry 4.0 transformation and smart
+  manufacturing implementations. His certification demonstrates
+  a deep understanding of digital readiness assessment
+  frameworks and strategic implementation methodologies.
+</p>
+
+      <ul className="mc-assessor-benefits">
+        <li>Leading digital transformation initiatives</li>
+        <li>Driving Industry 4.0 adoption strategies</li>
+        <li>Expertise in smart manufacturing excellence</li>
+      </ul>
+    </div>
+    <div className="mc-assessor-photo">
+  <img
+    src={kapimage}
+    alt="Kapil Khurana"
+    className="mc-assessor-img"
+  />
+</div>
+  </div>
+</section>
+
+{/* DIGITAL REVOLUTION BOOK */}
+<section
+  className="mc-feature-section mc-book-section"
+  aria-labelledby="mc-book-title"
+>
+  <div className="mc-book-layout">
+    <div
+      className="mc-book-visual-wrap"
+      aria-label="Digital Revolution book artwork"
+      >
+     <img
+        src={bookImage}
+        alt="Digital Revolution: Industry 4.0 & Industrial IoT by Kapil Khurana, front cover and spine"
+        className="mc-book-img"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div className="mc-book-content">
+
+      <h2 id="mc-book-title">
+        Book <em>“Digital Revolution”</em>
+      </h2>
+
+      <h3 className="mc-book-industry">Industry 4.0</h3>
+
+      <p className="mc-book-byline">
+        by <strong>Kapil Khurana</strong>
+        <span>•</span>
+        Technoviz Automation
+      </p>
+
+      <p className="mc-book-description">
+        Navigate the digital transformation reshaping our world. From
+        workplace evolution to global connectivity, discover
+        strategies to harness innovation while addressing the
+        challenges of technological disruption.
+      </p>
+
+      <div className="mc-book-topics">
+        <div className="mc-book-topic">
+          <span className="mc-book-topic-icon" aria-hidden="true">✧</span>
+          <div>
+            <h4>Digital Transformation</h4>
+            <p>Navigate the digital age</p>
+          </div>
+        </div>
+
+        <div className="mc-book-topic">
+          <span className="mc-book-topic-icon" aria-hidden="true">⌑</span>
+          <div>
+            <h4>Cyber Security</h4>
+            <p>Protect your digital assets</p>
+          </div>
+        </div>
+
+        <div className="mc-book-topic">
+          <span className="mc-book-topic-icon" aria-hidden="true">⚙</span>
+          <div>
+            <h4>Industrial Automation</h4>
+            <p>Future of manufacturing</p>
+          </div>
+        </div>
+
+        <div className="mc-book-topic">
+          <span className="mc-book-topic-icon" aria-hidden="true">↗</span>
+          <div>
+            <h4>Industry Evolution</h4>
+            <p>Stay ahead of trends</p>
+          </div>
+        </div>
+      </div>
+
+      <a
+        className="mc-book-cta"
+        href="https://www.amazon.in/Digital-Revolution-Technology-Integration-Industrial/dp/B0D6YGJ1RR"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Get Your Copy <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div className="mc-book-stats">
+    <div className="mc-book-stat">
+      <span className="mc-book-stat-icon" aria-hidden="true">☆</span>
+      <div>
+        <strong>4.8/5</strong>
+        <small>Rating</small>
+      </div>
+    </div>
+
+    <div className="mc-book-stat">
+      <span className="mc-book-stat-icon" aria-hidden="true">♧</span>
+      <div>
+        <strong>10K+</strong>
+        <small>Readers</small>
+      </div>
+    </div>
+
+    <div className="mc-book-stat">
+      <span className="mc-book-stat-icon" aria-hidden="true">♙</span>
+      <div>
+        <strong>Bestseller</strong>
+        <small>Status</small>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* SUCCESS MODAL */}
       {showSuccess && (
@@ -855,10 +840,11 @@ export default function Masterclass() {
             <div className="mc-popup-icon">🎉</div>
             <h2 id="mc-success-title">Registration Successful</h2>
             <p>
-              Your seat for the Smart Manufacturing &amp; AI Masterclass 2026 is
-              confirmed.
+              Your seat for the Smart Manufacturing &amp; AI Masterclass 2026 is confirmed.
             </p>
-            <p>A confirmation will be sent to your email shortly.</p>
+            <p>
+              A confirmation will be sent to your email shortly.
+            </p>
             <button
               onClick={() => setShowSuccess(false)}
               className="mc-cta mc-cta--small"
@@ -871,3 +857,4 @@ export default function Masterclass() {
     </div>
   );
 }
+

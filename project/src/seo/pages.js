@@ -27,11 +27,8 @@ export const fitDescription = (...parts) =>
 
 /** Fixed pages, keyed by their canonical path */
 export const PAGE_SEO = {
-  "/": {
-    "title": "Technoviz Automation | Industry 4.0 & IIoT Solutions India",
-    "description": "Technoviz Automation helps manufacturers go digital with Industry 4.0, IIoT, OEE dashboards, energy management, Vision AI and industrial automation."
-  },
-  "/services": {
+  "/Smart-Manufacturing-AI-Masterclass": {
+    
     "title": "Industrial Automation & Industry 4.0 Services | Technoviz",
     "description": "Digitization, IIoT, industrial communication, cybersecurity, automation and AI in manufacturing services that help factories cut downtime and boost efficiency."
   },
