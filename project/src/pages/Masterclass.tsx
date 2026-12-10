@@ -3,11 +3,16 @@ import { PAGE_SEO } from "../seo/pages.js";
 import { useEffect, useState } from "react";
 import type { FormEvent, ChangeEvent, ReactNode } from "react";
 import {
+  Activity,
+  AlertTriangle,
+  ArrowDown,
   ArrowRight,
   Award,
   BadgeCheck,
+  BarChart3,
   BookOpen,
   Bot,
+  Boxes,
   Brain,
   Building2,
   CalendarDays,
@@ -18,7 +23,9 @@ import {
   Cpu,
   Download,
   Factory,
+  Gauge,
   Globe,
+  Hourglass,
   Layers,
   Lightbulb,
   Lock,
@@ -26,12 +33,16 @@ import {
   Mail,
   MapPin,
   MonitorPlay,
+  Network,
   Phone,
+  ScanEye,
   Settings,
   ShieldCheck,
+  SlidersHorizontal,
   Star,
   Timer,
   TrendingUp,
+  Unplug,
   User,
   Users,
   Wrench,
@@ -104,13 +115,13 @@ const agendaBlocks: { label: string; range: string; items: AgendaItem[] }[] = [
     range: "10:00 AM – 1:20 PM",
     items: [
       { start: "10:00", end: "10:10", kind: "assessment", title: "Pre-Assessment & Introduction", learn: "15–20 MCQs, participant expectations, manufacturing challenges" },
-      { start: "10:10", end: "10:35", kind: "session", title: "Session 1: From Smart to Autonomous Manufacturing", learn: "Industry 1.0–5.0, Connected → Predictive → Intelligent → Agentic → Autonomous Manufacturing" },
-      { start: "10:35", end: "11:15", kind: "session", title: "Session 2: AI & Predictive AI in Manufacturing", learn: "AI/ML basics, manufacturing data, supervised/unsupervised learning, Predictive AI architecture and use cases" },
-      { start: "11:15", end: "11:35", kind: "live", title: "LIVE DEMO 1: Predictive AI", learn: "Machine/process data → anomaly detection → prediction → actionable insight" },
+      { start: "10:10", end: "10:35", kind: "session", title: "Session 1: From Smart to Autonomous Manufacturing", learn: "Industry 1.0–5.0, Connected → Smart → Intelligent → Self-Operating Factories" },
+      { start: "10:35", end: "11:15", kind: "session", title: "Session 2: AI for Smarter Manufacturing & Predictive Maintenance", learn: "AI/ML basics, manufacturing data, machine behaviour analysis, early failure prediction and real-world use cases" },
+      { start: "11:15", end: "11:35", kind: "live", title: "LIVE DEMO 1: AI-Based Machine Monitoring & Early Warning", learn: "Machine/process data → Abnormality detection → Failure prediction → Actionable insights" },
       { start: "11:35", end: "11:45", kind: "break", title: "Tea Break" },
-      { start: "11:45", end: "12:25", kind: "session", title: "Session 3: Generative AI + RAG", learn: "LLM basics, manufacturing knowledge, RAG, embeddings, vector databases, Manufacturing AI Assistant" },
-      { start: "12:25", end: "12:50", kind: "live", title: "LIVE DEMO 2: Manufacturing RAG Assistant", learn: "Manual/SOP → knowledge base → technical question → contextual answer" },
-      { start: "12:50", end: "1:20", kind: "session", title: "Session 4: AI Agents for Manufacturing", learn: "Agent vs chatbot, tools, memory, reasoning, workflows, event-based agents, human-in-the-loop" },
+      { start: "11:45", end: "12:25", kind: "session", title: "Session 3: Generative AI for Manufacturing Knowledge & Problem Solving", learn: "Generative AI basics, manufacturing manuals, SOPs, AI knowledge assistants and technical problem solving" },
+      { start: "12:25", end: "12:50", kind: "live", title: "LIVE DEMO 2: AI-Powered Manufacturing Knowledge Assistant", learn: "Manual/SOP → AI knowledge system → Technical questions → Relevant answers" },
+      { start: "12:50", end: "1:20", kind: "session", title: "Session 4: AI Systems That Think, Decide & Take Action", learn: "AI agents vs chatbots, decision-making, automated workflows, connecting AI with tools and human approval" },
     ],
   },
   {
@@ -118,12 +129,12 @@ const agendaBlocks: { label: string; range: string; items: AgendaItem[] }[] = [
     range: "1:20 PM – 5:30 PM",
     items: [
       { start: "1:20", end: "2:20", kind: "break", title: "Lunch Break" },
-      { start: "2:20", end: "2:50", kind: "session", title: "Session 5: AI + PLC / SCADA / IIoT Integration", learn: "OPC UA, MQTT, APIs, Edge, Historian, AI architecture, AI output to CMMS/MES/SCADA" },
-      { start: "2:50", end: "3:10", kind: "live", title: "LIVE DEMO 3: Connected Industrial AI", learn: "PLC/SCADA data → AI analysis → RAG → Agent → maintenance action" },
-      { start: "3:10", end: "3:45", kind: "handson", title: "PRACTICAL SYSTEM SHOWCASE: Build an AI Manufacturing Application", learn: "Participants build a working AI application step-by-step" },
-      { start: "3:45", end: "4:15", kind: "workshop", title: "Manufacturing AI Use-Case Workshop", learn: "Teams identify real problems and develop AI solution concepts" },
+      { start: "2:20", end: "2:50", kind: "session", title: "Session 5: Connecting AI with PLC, SCADA & Shop-Floor Systems", learn: "PLC/SCADA connectivity, OPC UA, MQTT, APIs, machine data, Edge and AI-driven actions" },
+      { start: "2:50", end: "3:10", kind: "live", title: "LIVE DEMO 3: From Shop-Floor Data to AI-Driven Action", learn: "PLC/SCADA data → AI analysis → Technical knowledge → Intelligent decision → Maintenance action" },
+      { start: "3:10", end: "3:45", kind: "handson", title: "PRACTICAL SYSTEM SHOWCASE: Building an AI-Powered Manufacturing Application", learn: "Step-by-step demonstration of a working AI application using manufacturing data and AI" },
+      { start: "3:45", end: "4:15", kind: "workshop", title: "Manufacturing AI Use-Case Workshop", learn: "Identify real manufacturing problems and develop AI-based solution concepts" },
       { start: "4:15", end: "4:25", kind: "break", title: "Tea Break" },
-      { start: "4:25", end: "5:00", kind: "session", title: "Multi-Agent & Autonomous Manufacturing", learn: "Production + Quality + Maintenance Agents, orchestration, governance, journey toward autonomy" },
+      { start: "4:25", end: "5:00", kind: "session", title: "Multi-AI Systems & The Future of Autonomous Manufacturing", learn: "Production, Quality and Maintenance AI systems, coordinated decision-making, governance and the journey towards autonomous factories" },
       { start: "5:00", end: "5:30", kind: "assessment", title: "Post-Assessment & Wrap-Up", learn: "Same MCQs, pre/post comparison, key takeaways, Q&A" },
     ],
   },
@@ -137,6 +148,22 @@ const agendaIcon: Record<AgendaKind, LucideIcon> = {
   workshop: Users,
   break: Coffee,
 };
+
+// "Challenges we solve": manufacturing problem -> technology that solves it
+const challengeSolutions: {
+  challenge: string;
+  challengeIcon: LucideIcon;
+  solution: string;
+  solutionIcon: LucideIcon;
+}[] = [
+  { challenge: "Low productivity and OEE", challengeIcon: Gauge, solution: "IIoT and production analytics", solutionIcon: BarChart3 },
+  { challenge: "Quality defects and rejection", challengeIcon: AlertTriangle, solution: "Computer Vision and AI", solutionIcon: ScanEye },
+  { challenge: "Unplanned machine downtime", challengeIcon: Wrench, solution: "Predictive AI", solutionIcon: Activity },
+  { challenge: "High energy consumption", challengeIcon: Zap, solution: "Digital energy monitoring and analytics", solutionIcon: Gauge },
+  { challenge: "Delayed operational decisions", challengeIcon: Hourglass, solution: "Generative AI, RAG and AI Agents", solutionIcon: Bot },
+  { challenge: "Disconnected machines and systems", challengeIcon: Unplug, solution: "PLC, SCADA and IIoT integration", solutionIcon: Network },
+  { challenge: "Process optimisation", challengeIcon: SlidersHorizontal, solution: "Digital Twins and Simulation", solutionIcon: Boxes },
+];
 
 const highlights: { icon: LucideIcon; title: string; desc: string }[] = [
   {
@@ -542,7 +569,7 @@ export default function Masterclass() {
           </div>
 
           <h2 className="text-base sm:text-lg lg:text-xl xl:text-2xl text-gray-700 font-semibold">
-            From Industry 4.0 &amp; 5.0 to AI-Driven Autonomous Factories
+            Don&apos;t just learn AI. Learn how to solve manufacturing problems using AI.
           </h2>
 
           <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
@@ -576,7 +603,7 @@ export default function Masterclass() {
         {/* ================= REGISTRATION FORM (right, sticky) ================= */}
         {/* lg:pb-16 keeps the sticky form clear of the footer at the end of the page */}
         <aside className="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:border-l border-gray-200/60 lg:pb-16">
-          <div className="px-4 sm:px-6 py-8 lg:py-0 lg:pt-8 lg:px-8 xl:px-12 lg:sticky lg:top-24 flex justify-center">
+          <div className="px-4 sm:px-6 py-8 lg:py-0 lg:pt-3 lg:px-8 xl:px-12 lg:sticky lg:top-20 flex justify-center">
             <div
               id="register"
               className="w-full max-w-[440px] bg-white rounded-2xl shadow-xl p-6 sm:p-7 border border-gray-200 scroll-mt-24"
@@ -593,15 +620,6 @@ export default function Masterclass() {
                   <p className="text-[11px] text-gray-500 mt-1">Total {PRICE_TOTAL}</p>
                 </div>
               </div>
-
-              <ul className="mt-3 grid grid-cols-2 gap-1.5 text-xs">
-                {["Full Day LIVE", "Limited Seats", "Certificate", "Online Session"].map((item) => (
-                  <li key={item} className="flex items-center gap-1.5 rounded-lg bg-blue-50/70 px-2.5 py-1.5 font-medium text-[#203f78]">
-                    <CheckCircle2 size={13} className="flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
 
               <form onSubmit={handleSubmit} className="mt-4 space-y-3" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-3">
@@ -666,18 +684,19 @@ export default function Masterclass() {
           {/* OVERVIEW */}
           <section id="overview" className="rounded-2xl py-5 sm:p-8 scroll-mt-24">
             <SectionTitle className="mb-4">Overview</SectionTitle>
+            <p className="mb-4 border-l-4 border-[#ddaf26] pl-3 font-semibold text-[#203f78] text-sm sm:text-base">
+              Start with the problem. Understand the technology. Explore the solution. Deliver business value.
+            </p>
             <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-              The Smart Manufacturing &amp; AI Masterclass 2026 by Technoviz Automation takes you on the journey
-              from Industry 4.0 and 5.0 to AI-driven autonomous factories. In one focused day you see how
-              connected, predictive, intelligent and agentic manufacturing work in practice, and where AI fits
-              into your existing PLC, SCADA and IIoT systems.
+              This one-day masterclass bridges the gap between real manufacturing challenges and futuristic
+              technologies. Through live demonstrations, practical applications and manufacturing use cases,
+              discover how AI, IIoT, Generative AI, RAG, AI Agents and Computer Vision can help improve quality,
+              increase productivity, enhance OEE, minimise downtime and enable better strategic business decisions.
             </p>
             <p className="text-gray-700 leading-relaxed mt-3 text-sm sm:text-base">
-              The masterclass is built around doing, not just listening: live demos on real
-              machine and process data, a practical system showcase where you build a working AI manufacturing
-              application, and a use-case workshop on real plant problems. It is designed for manufacturing
-              professionals, automation and maintenance engineers, plant leaders and students who want
-              practical, job-ready AI skills.
+              Whether you are a business leader planning your organisation&apos;s digital transformation journey or
+              a manufacturing professional looking to solve everyday operational challenges and accelerate your
+              career growth, this masterclass is designed to provide practical and relevant knowledge.
             </p>
           </section>
 
@@ -739,6 +758,60 @@ export default function Masterclass() {
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-[#ddaf26]" /> Live demo / system showcase</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-amber-50 ring-1 ring-amber-200" /> Break</span>
             </div>
+          </section>
+
+          {/* CHALLENGES WE SOLVE: manufacturing challenge -> smart solution */}
+          <section id="challenges" className="rounded-2xl py-4 sm:px-8 sm:py-5 scroll-mt-24">
+            <SectionTitle className="mb-1">Challenges We Solve</SectionTitle>
+            <p className="text-gray-600 text-sm mb-4">
+              Real plant problems, and the technology you will see solving them in this masterclass.
+            </p>
+
+            {/* Column headings (tablet and up) */}
+            <div className="hidden sm:grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 pb-2 text-[11px] font-bold uppercase tracking-widest">
+              <span className="text-red-600/80">Manufacturing challenge</span>
+              <span className="w-6" aria-hidden />
+              <span className="text-[#203f78]">Smart solution</span>
+            </div>
+
+            <ul className="space-y-2">
+              {challengeSolutions.map(({ challenge, challengeIcon: ChallengeIcon, solution, solutionIcon: SolutionIcon }) => (
+                <li
+                  key={challenge}
+                  className="group grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-stretch sm:items-center gap-1.5 sm:gap-3 rounded-xl border border-gray-200 bg-white p-2 shadow-sm transition-all hover:shadow-md hover:border-[#203f78]/30"
+                >
+                  {/* Challenge */}
+                  <div className="flex items-center gap-2.5 rounded-lg bg-red-50/60 px-2.5 py-1.5">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-red-100 text-red-600">
+                      <ChallengeIcon size={15} />
+                    </span>
+                    <span>
+                      <span className="block text-[10px] font-bold uppercase tracking-widest text-red-500/80 sm:hidden">Challenge</span>
+                      <span className="block font-semibold text-gray-800 text-sm">{challenge}</span>
+                    </span>
+                  </div>
+
+                  {/* Arrow */}
+                  <span className="flex justify-center" aria-hidden>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ddaf26] text-white shadow-sm transition-transform group-hover:scale-110">
+                      <ArrowRight size={13} className="hidden sm:block" />
+                      <ArrowDown size={13} className="sm:hidden" />
+                    </span>
+                  </span>
+
+                  {/* Technology */}
+                  <div className="flex items-center gap-2.5 rounded-lg bg-[#203f78]/5 px-2.5 py-1.5">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-[#203f78] text-white">
+                      <SolutionIcon size={15} />
+                    </span>
+                    <span>
+                      <span className="block text-[10px] font-bold uppercase tracking-widest text-[#203f78]/70 sm:hidden">Solution</span>
+                      <span className="block font-semibold text-[#203f78] text-sm">{solution}</span>
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* HIGHLIGHTS */}
