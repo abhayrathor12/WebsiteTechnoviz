@@ -7,6 +7,7 @@
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/tag/:slug*", "destination": "/blogs", "permanent": true },
     { "source": "/category/:slug*", "destination": "/blogs", "permanent": true },
+    { "source": "/ai-masterclass", "destination": "/Smart-Manufacturing-AI-Masterclass", "permanent": true },
     { "source": "/index.php", "destination": "/", "permanent": true },
     { "source": "/home-demo", "destination": "/", "permanent": true },
     { "source": "/blog", "destination": "/blogs", "permanent": true },

@@ -11,6 +11,15 @@ export interface LocalBlogMeta {
   date: string;
 }
 
+export const MASTERCLASS_EVENT: {
+  dateLabel: string;
+  startDate: string;
+  endDate: string;
+  priceLabel: string;
+  totalLabel: string;
+  price: number;
+};
+
 export const SITE_URL: string;
 export const SITE_NAME: string;
 export const DEFAULT_IMAGE: string;

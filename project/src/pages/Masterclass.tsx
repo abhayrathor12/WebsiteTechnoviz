@@ -1,5 +1,5 @@
 import SEO from "../components/SEO";
-import { PAGE_SEO } from "../seo/pages.js";
+import { MASTERCLASS_EVENT, PAGE_SEO } from "../seo/pages.js";
 import { useEffect, useState } from "react";
 import type { FormEvent, ChangeEvent, ReactNode } from "react";
 import {
@@ -73,9 +73,10 @@ type RazorpayConstructor = new (options: Record<string, unknown>) => RazorpayIns
 const SKIP_PAYMENT = import.meta.env.VITE_SKIP_PAYMENT === "1";
 
 const MASTERCLASS_NAME = "Smart Manufacturing & AI Masterclass 2026";
-const EVENT_DATE = "Sat, 12 Dec 2026";
-const PRICE_LABEL = "₹4,999";
-const PRICE_TOTAL = "₹5,898.82";
+// Date and price for each batch are set in src/seo/pages.js (MASTERCLASS_EVENT)
+const EVENT_DATE = MASTERCLASS_EVENT.dateLabel;
+const PRICE_LABEL = MASTERCLASS_EVENT.priceLabel;
+const PRICE_TOTAL = MASTERCLASS_EVENT.totalLabel;
 
 const initialForm: RegistrationData = {
   name: "",
@@ -252,6 +253,46 @@ const clientLogos = [
   { name: "SMS", src: "/clientlogo/SMS.png" },
 ];
 
+// Phrased the way people search (AI masterclass, reduce downtime, RAG...), answered from the page's own content
+const faqs: { q: string; a: string }[] = [
+  {
+    q: "What is the AI in Manufacturing Masterclass?",
+    a: "A full-day, live online AI masterclass (10:00 AM – 5:30 PM IST) that shows how AI solves real shop-floor problems. It covers Predictive AI, Generative AI with RAG, AI Agents and connecting PLC, SCADA and IIoT data to AI, through live demos, a practical system showcase and a use-case workshop.",
+  },
+  {
+    q: "Who should attend this AI masterclass?",
+    a: "Business leaders planning their organisation's digital transformation, and manufacturing, maintenance, quality, production and automation professionals who want to learn AI and apply it to everyday operational challenges.",
+  },
+  {
+    q: "How can AI reduce machine downtime?",
+    a: "Predictive AI analyses machine and process data to detect abnormal behaviour early and predict failures before they happen, so maintenance can act in time. You will see this in a live demo of AI-based machine monitoring and early warning.",
+  },
+  {
+    q: "What is RAG and how is it used in manufacturing?",
+    a: "RAG (Retrieval-Augmented Generation) lets a Generative AI assistant answer questions from your own manuals, SOPs and technical documents. In the masterclass you will see a live AI-powered manufacturing knowledge assistant built this way.",
+  },
+  {
+    q: "What is the difference between AI agents and chatbots?",
+    a: "A chatbot answers questions; an AI agent can make decisions, run automated workflows and connect to tools, with human approval where needed. Session 4 covers AI systems that think, decide and take action.",
+  },
+  {
+    q: "How does AI connect with PLC and SCADA systems?",
+    a: "Shop-floor data from PLCs and SCADA reaches AI through OPC UA, MQTT, APIs, Edge devices and historians. A live demo shows the full path from PLC/SCADA data to AI analysis to a maintenance action.",
+  },
+  {
+    q: "Is it a webinar or a hands-on training?",
+    a: "More than a webinar: alongside the sessions there are three live demos, a step-by-step practical system showcase building an AI manufacturing application, and a team workshop on real manufacturing use cases.",
+  },
+  {
+    q: "Will I get a certificate?",
+    a: "Yes. Complete the Pre Assessment in the Masterclass Portal and attend the live session, then download your certificate from the portal. Every certificate can be checked on our certificate verification page.",
+  },
+  {
+    q: "When is the next masterclass and what does it cost?",
+    a: `The next live batch is on ${MASTERCLASS_EVENT.dateLabel}, 10:00 AM – 5:30 PM IST, online. The fee is ${MASTERCLASS_EVENT.priceLabel} + GST (${MASTERCLASS_EVENT.totalLabel} total), paid securely via Razorpay. We run the masterclass regularly, so if this date doesn't suit you, the next batch follows soon.`,
+  },
+];
+
 const certificateSteps: { icon: LucideIcon; title: string; desc: string }[] = [
   { icon: LogIn, title: "Get your portal login", desc: "After registration you receive your Masterclass Portal login by email." },
   { icon: ClipboardCheck, title: "Complete the Pre Assessment", desc: "Attempt the Pre Assessment in the portal. It opens when the masterclass starts." },
@@ -366,7 +407,7 @@ function SampleCertificate() {
 
           <div className="mt-6 flex items-end justify-between gap-4">
             <div className="text-left">
-              <p className="text-[11px] sm:text-sm font-semibold text-gray-800">{EVENT_DATE.replace("Sat, ", "")}</p>
+              <p className="text-[11px] sm:text-sm font-semibold text-gray-800">{EVENT_DATE.replace(/^\w+, /, "")}</p>
               <p className="mt-1 border-t border-gray-400 pt-1 text-[9px] sm:text-[11px] text-gray-500 uppercase tracking-wider">Date</p>
             </div>
 
@@ -549,7 +590,7 @@ export default function Masterclass() {
         <div className="order-1 lg:col-start-1 lg:row-start-1 relative overflow-hidden px-4 sm:px-6 lg:px-10 xl:px-16 pt-10 sm:pt-12 lg:pt-14 pb-4 space-y-4 sm:space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#ddaf26] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#203f78] shadow-sm">
             <span className="mc-pulse w-2 h-2 rounded-full bg-[#203f78]" aria-hidden="true" />
-            LIVE Masterclass 2026
+            LIVE Online AI Masterclass
           </div>
 
           <div className="flex items-start gap-3 sm:gap-4">
@@ -564,7 +605,10 @@ export default function Masterclass() {
             </div>
 
             <h1 className="flex-1 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#203f78] leading-tight">
-              Smart Manufacturing &amp; AI Masterclass 2026
+              Smart Manufacturing &amp; AI Masterclass
+              <span className="block text-base sm:text-lg lg:text-xl font-semibold text-gray-600 mt-1">
+                Live Online AI Training for Manufacturing Professionals
+              </span>
             </h1>
           </div>
 
@@ -1058,6 +1102,25 @@ export default function Masterclass() {
                     decoding="async"
                   />
                 </div>
+              ))}
+            </div>
+          </section>
+
+          {/* FAQ: answers stay in the page HTML when closed, so Google reads them */}
+          <section id="faq" className="rounded-2xl py-5 sm:p-8 scroll-mt-24">
+            <SectionTitle className="mb-2">Frequently Asked Questions</SectionTitle>
+            <p className="text-xs sm:text-sm text-gray-600 mb-5 sm:mb-6">
+              About the AI in manufacturing masterclass, what you will learn and how to join.
+            </p>
+            <div className="space-y-3">
+              {faqs.map(({ q, a }) => (
+                <details key={q} className="group rounded-xl border border-gray-200 bg-white shadow-sm open:shadow-md">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-semibold text-[#203f78] text-sm sm:text-base">
+                    <h3>{q}</h3>
+                    <ArrowDown size={16} className="flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="px-4 pb-4 text-gray-700 text-sm leading-relaxed">{a}</p>
+                </details>
               ))}
             </div>
           </section>

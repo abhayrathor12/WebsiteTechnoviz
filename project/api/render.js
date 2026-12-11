@@ -13,6 +13,7 @@ import {
   BLOG_API_URL,
   DEFAULT_IMAGE,
   LOCAL_BLOG_SEO,
+  MASTERCLASS_EVENT,
   PAGE_SEO,
   PRODUCT_SEO,
   SERVICE_SEO,
@@ -190,14 +191,46 @@ function headTags(page) {
       keywords: (post.tags || []).join(", "),
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
     };
-    // "<" escaped so text inside the JSON can never close the script tag
-    tags.push(
-      `<script data-default-seo type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`
-    );
+    tags.push(jsonLd(data));
+  }
+
+  // Google event listing for the next masterclass; left out once it is over
+  if (page.path === MASTERCLASS_PATH && new Date(MASTERCLASS_EVENT.endDate) > new Date()) {
+    // Not marked data-default-seo: the React page has no copy of its own, so this one must stay
+    tags.push(jsonLd(masterclassEvent(url, page.description), { keep: true }));
   }
 
   return tags.filter(Boolean).join("\n    ");
 }
+
+const MASTERCLASS_PATH = "/Smart-Manufacturing-AI-Masterclass";
+
+const masterclassEvent = (url, description) => ({
+  "@context": "https://schema.org",
+  "@type": "EducationEvent",
+  name: "Smart Manufacturing & AI Masterclass – Live Online AI Training",
+  description,
+  startDate: MASTERCLASS_EVENT.startDate,
+  endDate: MASTERCLASS_EVENT.endDate,
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+  location: { "@type": "VirtualLocation", url },
+  image: [DEFAULT_IMAGE],
+  inLanguage: "en-IN",
+  organizer: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  performer: { "@type": "Person", name: "Kapil Khurana" },
+  offers: {
+    "@type": "Offer",
+    url,
+    price: MASTERCLASS_EVENT.price,
+    priceCurrency: "INR",
+    availability: "https://schema.org/InStock",
+  },
+});
+
+// "<" escaped so text inside the JSON can never close the script tag
+const jsonLd = (data, { keep = false } = {}) =>
+  `<script${keep ? "" : " data-default-seo"} type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
 // Readable content shown until React loads; React replaces it on start-up
 function bodyContent(page) {

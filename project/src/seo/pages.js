@@ -25,6 +25,17 @@ export const fitDescription = (...parts) =>
     return joined.length <= 160 ? joined : acc;
   }, "");
 
+/** The next masterclass. Update this before every batch: the page and Google's
+ * event listing both read it, and the listing hides itself once endDate has passed. */
+export const MASTERCLASS_EVENT = {
+  dateLabel: "Sat, 12 Dec 2026",
+  startDate: "2026-12-12T10:00:00+05:30",
+  endDate: "2026-12-12T17:30:00+05:30",
+  priceLabel: "₹4,999",
+  totalLabel: "₹5,898.82",
+  price: 5898.82, // total including GST, in INR
+};
+
 /** Fixed pages, keyed by their canonical path */
 export const PAGE_SEO = {
   "/": {
@@ -104,8 +115,8 @@ export const PAGE_SEO = {
     "description": "Register for the Deal Smart webinar. Secure your seat with quick online registration and payment."
   },
   "/Smart-Manufacturing-AI-Masterclass": {
-    "title": "Smart Manufacturing & AI Masterclass 2026 | Technoviz",
-    "description": "Join the live Smart Manufacturing & AI Masterclass 2026 by Technoviz Automation. Learn practical Industry 4.0 and AI use cases for the shop floor."
+    "title": "AI in Manufacturing Masterclass – Live Online | Technoviz",
+    "description": "Live 1-day AI masterclass for manufacturing: predictive AI to reduce downtime, Generative AI & RAG, AI agents and PLC/SCADA data. Live demos + certificate."
   },
   "/verify-certificate": {
     "title": "Verify a Certificate | Technoviz Automation",
