@@ -94,21 +94,19 @@ const megaMenuContent = {
         link: "/android",
       },
     ],
-  },
-  slm: {
-    title: "Self Learning Modules",
-    sections: [
+    // Self Learning Modules (external sites), shown under their own heading in Learning
+    selfLearning: [
       {
         icon: <span className="text-2xl">🥽</span>,
         title: "XRFORGE",
         description: "Augmented and Virtual Reality-based Structured Learning Modules for immersive, hands-on industrial training experiences.",
-        link: "https://slm.technovizautomation.com/AR-VR" // external link to AR/VR SLM frontend,
+        link: "https://slm.technovizautomation.com/AR-VR", // AR/VR SLM frontend
       },
       {
         icon: <span className="text-2xl">🔧</span>,
         title: "PLC to Cloud IIoT Smart Manufacturing",
         description: "Programmable Logic Controller Structured Learning Modules designed for practical industrial automation and control training.",
-        link: "https://slm.technovizautomation.com/login" // external link to SLM frontend
+        link: "https://slm.technovizautomation.com/login", // SLM frontend
       },
     ],
   },
@@ -134,14 +132,21 @@ const Header: React.FC = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
-  const navItems = [
+  const navItems: {
+    name: string;
+    path: string;
+    hasDropdown: boolean;
+    isHoverOnly: boolean;
+    highlight?: boolean;
+    external?: boolean;
+  }[] = [
     { name: "Home", path: "/", hasDropdown: false, isHoverOnly: false },
     { name: "Services", path: "/services", hasDropdown: true, isHoverOnly: false },
     { name: "Solutions", path: "/products", hasDropdown: true, isHoverOnly: false },
     { name: "Insights", path: "/case-studies", hasDropdown: false, isHoverOnly: false },
     { name: "Company", path: "/company", hasDropdown: false, isHoverOnly: false },
     { name: "Learning", path: "/learning", hasDropdown: true, isHoverOnly: false },
-    { name: "SLM", path: "/slm", hasDropdown: true, isHoverOnly: true }, // hover only, no link
+    { name: "Live Demo", path: "https://worksp.pythonanywhere.com", hasDropdown: false, isHoverOnly: false, external: true }, // opens the demo site in a new tab
     { name: "Contact", path: "/contact", hasDropdown: false, isHoverOnly: false },
     { name: "Masterclass", path: "/Smart-Manufacturing-AI-Masterclass", hasDropdown: false, isHoverOnly: false, highlight: true },
   ];
@@ -176,6 +181,34 @@ const Header: React.FC = () => {
     setMobileDropdowns((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  // Internal pages use <Link>; external sites (http...) open in a new tab
+  const MenuLink = ({ link, onClick, className, children }: {
+    link: string;
+    onClick?: () => void;
+    className?: string;
+    children: React.ReactNode;
+  }) =>
+    link.startsWith("http") ? (
+      <a href={link} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+        {children}
+      </a>
+    ) : (
+      <Link to={link} onClick={onClick} className={className}>
+        {children}
+      </Link>
+    );
+
+  // Menu items in groups. Learning has three headed groups:
+  // Services, Self Learning Modules, Technologies. Other menus have one group without a heading.
+  const menuGroups = (content: any): { heading: string; items: any[] }[] => {
+    const hasGroups = (content.technologies?.length || 0) > 0 || (content.selfLearning?.length || 0) > 0;
+    return [
+      { heading: hasGroups ? "Services" : "", items: content.sections || [] },
+      { heading: "Self Learning Modules", items: content.selfLearning || [] },
+      { heading: "Technologies", items: content.technologies || [] },
+    ].filter((group) => group.items.length > 0);
+  };
+
   const MegaMenu = ({ content }: { content: any }) => (
     <motion.div
       initial={{ opacity: 0, y: -10 }}
@@ -203,92 +236,38 @@ const Header: React.FC = () => {
             </Link>
           )}
         </div>
-        {content.sections && content.sections.length > 0 && (
-          <div className={content.technologies && content.technologies.length > 0 ? "mb-8" : ""}>
-            {content.technologies && content.technologies.length > 0 && (
+        {menuGroups(content).map((group, groupIndex, groups) => (
+          <div key={group.heading || "items"} className={groupIndex < groups.length - 1 ? "mb-8" : ""}>
+            {group.heading && (
               <h4 className="text-lg font-semibold text-[#0B2B5A] mb-4 flex items-center">
-                <span className="mr-2">Services</span>
+                <span className="mr-2">{group.heading}</span>
                 <div className="flex-1 h-px bg-gray-200"></div>
               </h4>
             )}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {content.sections.map((section: any, index: number) => {
-                const isExternal = section.link.startsWith("http");
-
-                return isExternal ? (
-                  <a
-                    key={index}
-                    href={section.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group p-6 rounded-lg hover:border-[#ddaf26] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 border border-transparent"
-                  >
-                    <div className="flex items-start space-x-4">
-                      <div className="text-3xl mb-4 text-[#203f78] group-hover:text-[#ddaf26]">
-                        {section.icon}
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="text-lg font-semibold text-[#0B2B5A] mb-2 group-hover:text-[#ddaf26]">
-                          {section.title}
-                        </h4>
-                        <p className="text-sm text-gray-600">{section.description}</p>
-                      </div>
-                    </div>
-                  </a>
-                ) : (
-                  <Link
-                    key={index}
-                    to={section.link}
-                    onClick={() => setActiveDropdown(null)}
-                    className="group p-6 rounded-lg hover:border-[#ddaf26] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 border border-transparent"
-                  >
-                    <div className="flex items-start space-x-4">
-                      <div className="text-3xl mb-4 text-[#203f78] group-hover:text-[#ddaf26]">
-                        {section.icon}
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="text-lg font-semibold text-[#0B2B5A] mb-2 group-hover:text-[#ddaf26]">
-                          {section.title}
-                        </h4>
-                        <p className="text-sm text-gray-600">{section.description}</p>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-        {content.technologies && content.technologies.length > 0 && (
-          <div>
-            <h4 className="text-lg font-semibold text-[#0B2B5A] mb-4 flex items-center">
-              <span className="mr-2">Technologies</span>
-              <div className="flex-1 h-px bg-gray-200"></div>
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {content.technologies.map((tech: any, index: number) => (
-                <Link
-                  key={`tech-${index}`}
-                  to={tech.link}
+              {group.items.map((item: any, index: number) => (
+                <MenuLink
+                  key={`${group.heading}-${index}`}
+                  link={item.link}
                   onClick={() => setActiveDropdown(null)}
                   className="group p-6 rounded-lg hover:border-[#ddaf26] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 border border-transparent"
                 >
                   <div className="flex items-start space-x-4">
-                    <div className="text-3xl mb-4 transition-transform duration-300 text-[#203f78] group-hover:text-[#ddaf26]">
-                      {tech.icon}
+                    <div className="text-3xl mb-4 text-[#203f78] group-hover:text-[#ddaf26]">
+                      {item.icon}
                     </div>
                     <div className="flex-1">
                       <h4 className="text-lg font-semibold text-[#0B2B5A] mb-2 group-hover:text-[#ddaf26] transition-colors duration-300">
-                        {tech.title}
+                        {item.title}
                       </h4>
-                      <p className="text-sm text-gray-600 leading-relaxed">{tech.description}</p>
+                      <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
                     </div>
                   </div>
-                </Link>
+                </MenuLink>
               ))}
             </div>
           </div>
-        )}
+        ))}
       </div>
     </motion.div>
   );
@@ -326,6 +305,16 @@ const Header: React.FC = () => {
                       />
                     )}
                   </div>
+                ) : item.external ? (
+                  // External site (Live Demo): new tab
+                  <a
+                    href={item.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative flex items-center space-x-1 text-sm font-medium text-gray-700 transition-colors duration-200 hover:text-[#ddaf26]"
+                  >
+                    <span>{item.name}</span>
+                  </a>
                 ) : (
                   // ✅ NORMAL LINK
                   <Link
@@ -409,7 +398,7 @@ const Header: React.FC = () => {
                     {item.hasDropdown ? (
                       <>
                         <div className="flex items-center justify-between">
-                          {/* SLM on mobile: just label, no link */}
+                          {/* Hover-only menus on mobile: just label, no link */}
                           {item.isHoverOnly ? (
                             <span
                               className="flex items-center space-x-1 text-sm font-medium text-gray-700 cursor-default"
@@ -458,53 +447,36 @@ const Header: React.FC = () => {
                                 transition={{ duration: 0.2 }}
                                 className="ml-4 mt-2 space-y-3 border-l-2 border-[#ddaf26] pl-4"
                               >
-                                {(
-                                  megaMenuContent[item.name.toLowerCase() as keyof typeof megaMenuContent].sections || []
-                                ).map((section: any, index: number) => (
-                                  <Link
-                                    key={index}
-                                    to={section.link}
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="block group"
-                                  >
-                                    <div className="flex items-start space-x-3 py-2">
-                                      <div className="text-[#203f78] group-hover:text-[#ddaf26] transition-colors duration-200">
-                                        {section.icon}
-                                      </div>
-                                      <div className="flex-1">
-                                        <h5 className="text-sm font-medium text-[#0B2B5A] group-hover:text-[#ddaf26] transition-colors duration-200">
-                                          {section.title}
-                                        </h5>
-                                        <p className="text-xs text-gray-500 mt-1 line-clamp-2">
-                                          {section.description}
-                                        </p>
-                                      </div>
-                                    </div>
-                                  </Link>
-                                ))}
-                                {(
-                                  megaMenuContent[item.name.toLowerCase() as keyof typeof megaMenuContent].technologies || []
-                                ).map((tech: any, index: number) => (
-                                  <Link
-                                    key={`tech-mobile-${index}`}
-                                    to={tech.link}
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="block group"
-                                  >
-                                    <div className="flex items-start space-x-3 py-2">
-                                      <div className="text-[#203f78] group-hover:text-[#ddaf26] transition-colors duration-200">
-                                        {tech.icon}
-                                      </div>
-                                      <div className="flex-1">
-                                        <h5 className="text-sm font-medium text-[#0B2B5A] group-hover:text-[#ddaf26] transition-colors duration-200">
-                                          {tech.title}
-                                        </h5>
-                                        <p className="text-xs text-gray-500 mt-1 line-clamp-2">
-                                          {tech.description}
-                                        </p>
-                                      </div>
-                                    </div>
-                                  </Link>
+                                {menuGroups(megaMenuContent[item.name.toLowerCase() as keyof typeof megaMenuContent]).map((group) => (
+                                  <div key={group.heading || "items"}>
+                                    {group.heading && (
+                                      <p className="pt-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                                        {group.heading}
+                                      </p>
+                                    )}
+                                    {group.items.map((entry: any, index: number) => (
+                                      <MenuLink
+                                        key={`${group.heading}-mobile-${index}`}
+                                        link={entry.link}
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="block group"
+                                      >
+                                        <div className="flex items-start space-x-3 py-2">
+                                          <div className="text-[#203f78] group-hover:text-[#ddaf26] transition-colors duration-200">
+                                            {entry.icon}
+                                          </div>
+                                          <div className="flex-1">
+                                            <h5 className="text-sm font-medium text-[#0B2B5A] group-hover:text-[#ddaf26] transition-colors duration-200">
+                                              {entry.title}
+                                            </h5>
+                                            <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                                              {entry.description}
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </MenuLink>
+                                    ))}
+                                  </div>
                                 ))}
                                 {megaMenuContent[item.name.toLowerCase() as keyof typeof megaMenuContent].exploreAllText && (
                                   <Link
@@ -522,6 +494,16 @@ const Header: React.FC = () => {
                             )}
                         </AnimatePresence>
                       </>
+                    ) : item.external ? (
+                      <a
+                        href={item.path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center gap-2 text-sm font-medium text-gray-700 transition-colors duration-200 hover:text-[#ddaf26] py-2"
+                      >
+                        <span>{item.name}</span>
+                      </a>
                     ) : (
                       <Link
                         to={item.path}
