@@ -207,7 +207,7 @@ const MASTERCLASS_PATH = "/Smart-Manufacturing-AI-Masterclass";
 
 const masterclassEvent = (url, description) => ({
   "@context": "https://schema.org",
-  "@type": "EducationEvent",
+  "@type": "Event",
   name: "Smart Manufacturing & AI Masterclass – Live Online AI Training",
   description,
   startDate: MASTERCLASS_EVENT.startDate,
