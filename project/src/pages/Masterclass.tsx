@@ -700,6 +700,60 @@ export default function Masterclass() {
             </p>
           </section>
 
+          {/* CHALLENGES WE SOLVE: manufacturing challenge -> smart solution */}
+          <section id="challenges" className="rounded-2xl py-4 sm:px-8 sm:py-5 scroll-mt-24">
+            <SectionTitle className="mb-1">Challenges We Solve</SectionTitle>
+            <p className="text-gray-600 text-sm mb-4">
+              Real plant problems, and the technology you will see solving them in this masterclass.
+            </p>
+
+            {/* Column headings (tablet and up) */}
+            <div className="hidden sm:grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 pb-2 text-[11px] font-bold uppercase tracking-widest">
+              <span className="text-red-600/80">Manufacturing challenge</span>
+              <span className="w-6" aria-hidden />
+              <span className="text-[#203f78]">Smart solution</span>
+            </div>
+
+            <ul className="space-y-2">
+              {challengeSolutions.map(({ challenge, challengeIcon: ChallengeIcon, solution, solutionIcon: SolutionIcon }) => (
+                <li
+                  key={challenge}
+                  className="group grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-stretch sm:items-center gap-1.5 sm:gap-3 rounded-xl border border-gray-200 bg-white p-2 shadow-sm transition-all hover:shadow-md hover:border-[#203f78]/30"
+                >
+                  {/* Challenge */}
+                  <div className="flex items-center gap-2.5 rounded-lg bg-red-50/60 px-2.5 py-1.5">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-red-100 text-red-600">
+                      <ChallengeIcon size={15} />
+                    </span>
+                    <span>
+                      <span className="block text-[10px] font-bold uppercase tracking-widest text-red-500/80 sm:hidden">Challenge</span>
+                      <span className="block font-semibold text-gray-800 text-sm">{challenge}</span>
+                    </span>
+                  </div>
+
+                  {/* Arrow */}
+                  <span className="flex justify-center" aria-hidden>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ddaf26] text-white shadow-sm transition-transform group-hover:scale-110">
+                      <ArrowRight size={13} className="hidden sm:block" />
+                      <ArrowDown size={13} className="sm:hidden" />
+                    </span>
+                  </span>
+
+                  {/* Technology */}
+                  <div className="flex items-center gap-2.5 rounded-lg bg-[#203f78]/5 px-2.5 py-1.5">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-[#203f78] text-white">
+                      <SolutionIcon size={15} />
+                    </span>
+                    <span>
+                      <span className="block text-[10px] font-bold uppercase tracking-widest text-[#203f78]/70 sm:hidden">Solution</span>
+                      <span className="block font-semibold text-[#203f78] text-sm">{solution}</span>
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* AGENDA */}
           <section id="agenda" className="rounded-2xl py-5 sm:p-8 scroll-mt-24">
             <SectionTitle className="mb-3 sm:mb-4">Agenda</SectionTitle>
@@ -758,60 +812,6 @@ export default function Masterclass() {
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-[#ddaf26]" /> Live demo / system showcase</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-amber-50 ring-1 ring-amber-200" /> Break</span>
             </div>
-          </section>
-
-          {/* CHALLENGES WE SOLVE: manufacturing challenge -> smart solution */}
-          <section id="challenges" className="rounded-2xl py-4 sm:px-8 sm:py-5 scroll-mt-24">
-            <SectionTitle className="mb-1">Challenges We Solve</SectionTitle>
-            <p className="text-gray-600 text-sm mb-4">
-              Real plant problems, and the technology you will see solving them in this masterclass.
-            </p>
-
-            {/* Column headings (tablet and up) */}
-            <div className="hidden sm:grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 pb-2 text-[11px] font-bold uppercase tracking-widest">
-              <span className="text-red-600/80">Manufacturing challenge</span>
-              <span className="w-6" aria-hidden />
-              <span className="text-[#203f78]">Smart solution</span>
-            </div>
-
-            <ul className="space-y-2">
-              {challengeSolutions.map(({ challenge, challengeIcon: ChallengeIcon, solution, solutionIcon: SolutionIcon }) => (
-                <li
-                  key={challenge}
-                  className="group grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-stretch sm:items-center gap-1.5 sm:gap-3 rounded-xl border border-gray-200 bg-white p-2 shadow-sm transition-all hover:shadow-md hover:border-[#203f78]/30"
-                >
-                  {/* Challenge */}
-                  <div className="flex items-center gap-2.5 rounded-lg bg-red-50/60 px-2.5 py-1.5">
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-red-100 text-red-600">
-                      <ChallengeIcon size={15} />
-                    </span>
-                    <span>
-                      <span className="block text-[10px] font-bold uppercase tracking-widest text-red-500/80 sm:hidden">Challenge</span>
-                      <span className="block font-semibold text-gray-800 text-sm">{challenge}</span>
-                    </span>
-                  </div>
-
-                  {/* Arrow */}
-                  <span className="flex justify-center" aria-hidden>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ddaf26] text-white shadow-sm transition-transform group-hover:scale-110">
-                      <ArrowRight size={13} className="hidden sm:block" />
-                      <ArrowDown size={13} className="sm:hidden" />
-                    </span>
-                  </span>
-
-                  {/* Technology */}
-                  <div className="flex items-center gap-2.5 rounded-lg bg-[#203f78]/5 px-2.5 py-1.5">
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-[#203f78] text-white">
-                      <SolutionIcon size={15} />
-                    </span>
-                    <span>
-                      <span className="block text-[10px] font-bold uppercase tracking-widest text-[#203f78]/70 sm:hidden">Solution</span>
-                      <span className="block font-semibold text-[#203f78] text-sm">{solution}</span>
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </section>
 
           {/* HIGHLIGHTS */}

@@ -115,6 +115,9 @@ async function resolvePage(path) {
 
   if (pagePath) return { ...PAGE_SEO[pagePath], path: pagePath };
 
+  // Every screen inside the masterclass portal is a real page, kept out of Google
+  if (path.toLowerCase().startsWith("/masterportal/")) return { ...PAGE_SEO["/masterportal"], path };
+
   const [, section, slug, extra] = path.split("/");
   if (!slug || extra !== undefined) return null;
 

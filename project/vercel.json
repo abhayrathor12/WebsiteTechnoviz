@@ -6,7 +6,22 @@
     { "source": "/industrial-iot-business-models-a-journey-into-innovation", "destination": "/blogs/industrial-iot-business-models", "permanent": true },
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/tag/:slug*", "destination": "/blogs", "permanent": true },
-    { "source": "/category/:slug*", "destination": "/blogs", "permanent": true }
+    { "source": "/category/:slug*", "destination": "/blogs", "permanent": true },
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/home-demo", "destination": "/", "permanent": true },
+    { "source": "/blog", "destination": "/blogs", "permanent": true },
+    { "source": "/knowledge", "destination": "/learning", "permanent": true },
+    { "source": "/technoviz-automation", "destination": "/company", "permanent": true },
+    { "source": "/technoviz-automation-solutions-pvt-ltd-duplicated", "destination": "/company", "permanent": true },
+    { "source": "/oee-dashboard", "destination": "/products/oee-dashboard", "permanent": true },
+    { "source": "/smartems", "destination": "/products/smart-ems", "permanent": true },
+    { "source": "/industrial-automation", "destination": "/services/automation-services", "permanent": true },
+    { "source": "/digital-revolution", "destination": "/services/digitization", "permanent": true },
+    { "source": "/boost-productivity-with-overall-equipment-efficiency-dashboard", "destination": "/blogs/boost-productivity-with-oeedashboard", "permanent": true },
+    { "source": "/future-of-iiot-in-india", "destination": "/blogs/future-of-iiot-in-india", "permanent": true },
+    { "source": "/industrial-communication-skills", "destination": "/blogs/industrial-communication-skills", "permanent": true },
+    { "source": "/how-does-energy-management-system-help-in-efficiency-in-organisations", "destination": "/blogs/energy-management-system-efficiency", "permanent": true },
+    { "source": "/transformation-industry-3-0-to-industry-4-0", "destination": "/blogs/transformation-industry-3-to-4", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://websitebackend.pythonanywhere.com/sitemap.xml" },
