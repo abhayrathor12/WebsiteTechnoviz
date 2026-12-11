@@ -261,7 +261,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Who should attend this AI masterclass?",
-    a: "Business leaders planning their organisation's digital transformation, and manufacturing, maintenance, quality, production and automation professionals who want to learn AI and apply it to everyday operational challenges.",
+    a: "Anyone who wants to learn how AI is applied in practice: working professionals, engineers, students, managers and business leaders. No coding background is required. Examples are taken from real industry and manufacturing use cases.",
   },
   {
     q: "How can AI reduce machine downtime?",
@@ -607,7 +607,7 @@ export default function Masterclass() {
             <h1 className="flex-1 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#203f78] leading-tight">
               Smart Manufacturing &amp; AI Masterclass
               <span className="block text-base sm:text-lg lg:text-xl font-semibold text-gray-600 mt-1">
-                Live Online AI Training for Manufacturing Professionals
+                Live Online AI Training – Learn AI Through Real Industry Use Cases
               </span>
             </h1>
           </div>
