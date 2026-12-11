@@ -716,6 +716,27 @@ export default function Masterclass() {
                   <Lock size={12} />
                   Secure payment via Razorpay
                 </p>
+
+                {/* Support contact for payment / registration questions */}
+                <div className="!mt-1 text-center text-xs text-gray-500">
+                  <p className="mb-1">Need help with registration or payment? Contact us:</p>
+                  <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                    <a
+                      href="tel:+919999765380"
+                      className="inline-flex items-center gap-1 font-semibold text-[#203f78] hover:text-[#ddaf26] transition-colors"
+                    >
+                      <Phone size={12} />
+                      +91-9999765380
+                    </a>
+                    <a
+                      href="mailto:support@technovizautomation.com"
+                      className="inline-flex items-center gap-1 font-semibold text-[#203f78] hover:text-[#ddaf26] transition-colors break-all"
+                    >
+                      <Mail size={12} />
+                      support@technovizautomation.com
+                    </a>
+                  </p>
+                </div>
               </form>
 
             </div>
