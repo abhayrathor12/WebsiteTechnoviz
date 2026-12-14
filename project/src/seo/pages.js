@@ -28,9 +28,9 @@ export const fitDescription = (...parts) =>
 /** The next masterclass. Update this before every batch: the page and Google's
  * event listing both read it, and the listing hides itself once endDate has passed. */
 export const MASTERCLASS_EVENT = {
-  dateLabel: "Sat, 12 Dec 2026",
-  startDate: "2026-12-12T10:00:00+05:30",
-  endDate: "2026-12-12T17:30:00+05:30",
+  dateLabel: "Sat, 9 Jan 2027",
+  startDate: "2027-01-09T10:00:00+05:30",
+  endDate: "2027-01-09T17:30:00+05:30",
   priceLabel: "₹4,999",
   totalLabel: "₹5,898.82",
   price: 5898.82, // total including GST, in INR
