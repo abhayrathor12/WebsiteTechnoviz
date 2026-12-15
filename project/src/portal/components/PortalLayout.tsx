@@ -6,6 +6,7 @@ import {
   BarChart3,
   CheckCircle2,
   ClipboardList,
+  Clock,
   ListChecks,
   FlaskConical,
   KeyRound,
@@ -24,11 +25,12 @@ import { ProgressProvider, useProgress } from "../ProgressContext";
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `mp-nav-link${isActive ? " is-active" : ""}`;
 
-function LockedItem({ icon, label }: { icon: ReactNode; label: string }) {
+function LockedItem({ icon, label, tag }: { icon: ReactNode; label: string; tag?: string }) {
   return (
-    <span className="mp-nav-link is-locked" aria-disabled="true" title="Locked">
+    <span className="mp-nav-link is-locked" aria-disabled="true" title={tag ?? "Locked"}>
       {icon}
       <span>{label}</span>
+      {tag && <span className="mp-nav-tag">{tag}</span>}
     </span>
   );
 }
@@ -58,6 +60,9 @@ function ParticipantNav() {
 
       {EVALUATIONS.map((ev) => {
         const state = statusOf(ev.slug);
+        if (state === "coming_soon") {
+          return <LockedItem key={ev.slug} icon={<Clock size={17} />} label={ev.title} tag="Coming soon" />;
+        }
         if (state === "locked") {
           return <LockedItem key={ev.slug} icon={<Lock size={17} />} label={ev.title} />;
         }
@@ -83,7 +88,8 @@ function ParticipantNav() {
         <span>My Results</span>
       </NavLink>
 
-      {progress?.all_done ? (
+      {/* Unlocked only by the admin's "Certificate activated" switch */}
+      {progress?.certificate_enabled ? (
         <NavLink to={`${PORTAL_BASE}/certificate`} className={linkClass}>
           <Award size={17} />
           <span>Certificate</span>

@@ -168,12 +168,11 @@ export default function AuthPage() {
           Smart Manufacturing <span>&amp; AI Masterclass</span>
         </h1>
         <p>
-          Watch the welcome video, take the Pre Assessment, see your marks, and download your
-          certificate.
+          Watch the welcome video, answer the Knowledge Check, and download your certificate.
         </p>
         <ul>
           <li>Your login details are emailed to you after you register for the Masterclass</li>
-          <li>The Pre Assessment opens when your masterclass starts</li>
+          <li>Your certificate is unlocked by the Technoviz team after your masterclass</li>
         </ul>
       </section>
 

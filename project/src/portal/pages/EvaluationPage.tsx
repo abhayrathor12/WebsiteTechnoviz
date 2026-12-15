@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Award, Check, Lock, X } from "lucide-react";
+import { Award, Check, Clock, Lock, X } from "lucide-react";
 
 import { portalApi } from "../api";
 import type { EvaluationResult, OpenEvaluation, OptionKey } from "../api";
@@ -92,8 +92,10 @@ function ResultView({ result }: { result: EvaluationResult }) {
 
 export default function EvaluationPage() {
   const { slug = "" } = useParams();
-  const { refresh } = useProgress();
+  const { progress, refresh } = useProgress();
   const dialog = useDialog();
+  const comingSoon =
+    progress?.evaluations.find((e) => e.slug === slug)?.status === "coming_soon";
 
   const [data, setData] = useState<OpenEvaluation | EvaluationResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -182,7 +184,16 @@ export default function EvaluationPage() {
         )}
       </header>
 
-      {loading ? (
+      {comingSoon ? (
+        <div className="mp-card mp-empty">
+          <Clock size={32} className="mp-empty-icon" />
+          <h2>Coming soon</h2>
+          <p>The {title} is not available yet. We will let you know when it opens.</p>
+          <Link to={`${PORTAL_BASE}/dashboard`} className="mp-btn mp-btn--primary mp-btn--inline">
+            Back to My Results
+          </Link>
+        </div>
+      ) : loading ? (
         <div className="mp-center mp-center--short">
           <div className="mp-spinner" aria-label="Loading" />
         </div>

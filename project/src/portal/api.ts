@@ -36,7 +36,8 @@ export interface AdminQuestionList {
 
 // ─── Participant ───
 
-export type EvaluationStatus = "done" | "open" | "locked";
+/** coming_soon = the Pre Assessment is switched off on the backend */
+export type EvaluationStatus = "done" | "open" | "locked" | "coming_soon";
 
 export interface EvaluationProgress {
   slug: string;
@@ -83,13 +84,15 @@ export interface Progress {
   evaluations_locked_until: string | null; // ISO date-time, null = webinar not scheduled yet
   schedule_message: string | null;
   all_done: boolean;
+  /** false = the Pre Assessment shows "Coming soon" */
+  pre_assessment_open: boolean;
   /** Pre-Masterclass Questions saved at least once */
   knowledge_check_done: boolean;
-  /** Admin switches this on per user; until then downloads are blocked */
+  /** Admin switches this on per user (website backend > Portal Users); it alone unlocks the certificate */
   certificate_enabled: boolean;
   certificate_downloaded: boolean;
   linkedin_downloaded: boolean;
-  /** Only when all evaluations are done */
+  /** Only when the certificate is activated */
   certificate: CertificateInfo | null;
 }
 

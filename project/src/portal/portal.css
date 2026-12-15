@@ -1375,3 +1375,33 @@
 .mp-choice.is-locked.is-selected:hover { border-color: var(--mp-navy); }
 .mp-kc-text input[readonly],
 .mp-kc-text textarea[readonly] { background: #f6f8fb; resize: none; }
+
+/* "Coming soon" tag in the sidebar (Pre Assessment switched off) */
+.mp-nav-tag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(244, 181, 49, 0.18);
+  color: #f4b531;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.mp-result-row.is-coming_soon { color: var(--mp-ink-soft); }
+.mp-result-row.is-coming_soon .mp-result-icon { color: #c98a0b; }
+.mp-soon-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff3d6;
+  color: #8a5d00;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.mp-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}

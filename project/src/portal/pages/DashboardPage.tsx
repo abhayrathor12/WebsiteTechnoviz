@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Award, CalendarClock, CheckCircle2, Lock, PlayCircle } from "lucide-react";
+import { Award, CalendarClock, CheckCircle2, Clock, Lock, PlayCircle } from "lucide-react";
 
 import { useAuth } from "../AuthContext";
 import { PORTAL_BASE } from "../constants";
@@ -23,13 +23,20 @@ export default function DashboardPage() {
   const done = items.filter((e) => e.status === "done");
   const totalScore = done.reduce((sum, e) => sum + (e.score ?? 0), 0);
   const totalMax = done.reduce((sum, e) => sum + (e.total ?? 0), 0);
+  // Pre Assessment switched off on the backend: no marks, only "Coming soon"
+  const comingSoon = progress ? !progress.pre_assessment_open : false;
+  const certificateOn = Boolean(progress?.certificate_enabled);
 
   return (
     <div className="mp-page">
       <header className="mp-page-head">
         <p className="mp-eyebrow">My Results</p>
         <h1>Welcome, {user?.name}</h1>
-        <p>Complete the Pre Assessment to unlock your certificate.</p>
+        <p>
+          {certificateOn
+            ? "Your certificate is ready to download."
+            : "Your certificate will be unlocked by the Technoviz team after your masterclass."}
+        </p>
       </header>
 
       {loading ? (
@@ -46,21 +53,36 @@ export default function DashboardPage() {
       ) : (
         <>
           <div className="mp-stats">
-            <div className="mp-stat">
-              <span>Completed</span>
-              <strong>
-                {done.length} / {items.length}
-              </strong>
-            </div>
-            <div className="mp-stat">
-              <span>Total marks</span>
-              <strong>
-                {totalScore} / {totalMax}
-              </strong>
-            </div>
+            {comingSoon ? (
+              <>
+                <div className="mp-stat">
+                  <span>Knowledge Check</span>
+                  <strong>{progress?.knowledge_check_done ? "Done" : "Pending"}</strong>
+                </div>
+                <div className="mp-stat">
+                  <span>Pre Assessment</span>
+                  <strong>Coming soon</strong>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mp-stat">
+                  <span>Completed</span>
+                  <strong>
+                    {done.length} / {items.length}
+                  </strong>
+                </div>
+                <div className="mp-stat">
+                  <span>Total marks</span>
+                  <strong>
+                    {totalScore} / {totalMax}
+                  </strong>
+                </div>
+              </>
+            )}
             <div className="mp-stat">
               <span>Certificate</span>
-              <strong>{progress?.all_done ? "Unlocked" : "Locked"}</strong>
+              <strong>{certificateOn ? "Unlocked" : "Locked"}</strong>
             </div>
           </div>
 
@@ -74,16 +96,12 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {progress?.all_done && (
+          {certificateOn && (
             <div className="mp-card mp-card--accent mp-cta-card">
               <Award size={28} />
               <div>
-                <h2>All evaluations completed!</h2>
-                <p>
-                  {progress.certificate_enabled
-                    ? "Download your certificate and the LinkedIn guide."
-                    : "Your certificate is waiting for approval from the Technoviz team."}
-                </p>
+                <h2>Your certificate is ready!</h2>
+                <p>Download your certificate and the LinkedIn guide.</p>
               </div>
               <Link to={`${PORTAL_BASE}/certificate`} className="mp-btn mp-btn--primary mp-btn--inline">
                 Go to Certificate
@@ -97,6 +115,8 @@ export default function DashboardPage() {
                 <span className="mp-result-icon" aria-hidden>
                   {ev.status === "done" ? (
                     <CheckCircle2 size={20} />
+                  ) : ev.status === "coming_soon" ? (
+                    <Clock size={20} />
                   ) : ev.status === "open" ? (
                     <PlayCircle size={20} />
                   ) : (
@@ -112,6 +132,8 @@ export default function DashboardPage() {
                       </strong>{" "}
                       marks
                     </>
+                  ) : ev.status === "coming_soon" ? (
+                    <span className="mp-soon-pill">Coming soon</span>
                   ) : ev.status === "open" ? (
                     "Not attempted"
                   ) : (
