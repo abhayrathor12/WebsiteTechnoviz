@@ -22,7 +22,12 @@
     { "source": "/future-of-iiot-in-india", "destination": "/blogs/future-of-iiot-in-india", "permanent": true },
     { "source": "/industrial-communication-skills", "destination": "/blogs/industrial-communication-skills", "permanent": true },
     { "source": "/how-does-energy-management-system-help-in-efficiency-in-organisations", "destination": "/blogs/energy-management-system-efficiency", "permanent": true },
-    { "source": "/transformation-industry-3-0-to-industry-4-0", "destination": "/blogs/transformation-industry-3-to-4", "permanent": true }
+    { "source": "/transformation-industry-3-0-to-industry-4-0", "destination": "/blogs/transformation-industry-3-to-4", "permanent": true },
+    { "source": "/how-to-enhance-operational-efficiency-and-safety-with-smart-alarm-management-in-scada-systems", "destination": "/blogs/smart-alarm-management-scada", "permanent": true },
+    { "source": "/experiences", "destination": "/case-studies", "permanent": true },
+    { "source": "/projects", "destination": "/case-studies", "permanent": true },
+    { "source": "/challenges-in-implementing-industry-4-0", "destination": "/blogs/challenges-in-industry-4-0", "permanent": true },
+    { "source": "/digital-revolution-industry-4-0-book", "destination": "/book", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://websitebackend.pythonanywhere.com/sitemap.xml" },
