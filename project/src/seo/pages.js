@@ -173,12 +173,12 @@ export const PRODUCT_SEO = {
     "description": "Transform workforce training with immersive AR/VR-powered modules that boost engagement, skills, and knowledge retention effectively."
   },
   "utility360": {
-    "title": "Utility360 - Smart Utility Monitoring | Technoviz Automation",
-    "description": "Comprehensive utility monitoring platform delivering predictive insights, smart tracking, remote access, and energy optimization daily."
+    "title": "Utility360 – Utility Monitoring Software for Factories",
+    "description": "Utility360 by Technoviz monitors your plant's utilities in real time, with smart tracking, predictive insights, remote access and energy optimisation."
   },
   "digital-checksheet": {
-    "title": "Digital Checksheet - Quality Inspection System",
-    "description": "Streamline inspections with AI-powered, paperless quality checksheets enabling automation, compliance reporting, and real-time monitoring."
+    "title": "Digital Checksheets – Paperless Quality Inspection Software",
+    "description": "Replace paper check sheets with digital checklists. Track defects in real time, standardise inspections and create audit-ready compliance reports."
   },
   "smart-ems": {
     "title": "SmartEMS - Energy Management System | Technoviz Automation",
