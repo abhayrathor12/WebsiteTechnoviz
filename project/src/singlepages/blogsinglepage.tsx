@@ -384,7 +384,7 @@ const SingleBlogPage = () => {
 
               {/* Content */}
               <div className="bg-white rounded-2xl shadow-lg p-10">
-                <article className="prose prose-xl max-w-none">
+                <article className="blog-body prose prose-xl max-w-none">
                   <div className="space-y-6">{parseContent(blogPost.body)}</div>
                 </article>
               </div>

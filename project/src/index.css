@@ -3,6 +3,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Links written inside blog posts (<a href> in the blog body). Tailwind's reset makes
+   links look like plain text, so give them the brand navy + gold underline. */
+.blog-body a {
+    color: #203f78;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #ddaf26;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+}
+.blog-body a:hover {
+    color: #ddaf26;
+}
+
 .inline-block.text-sm.font-semibold.text-\[\#0FA3A3\].bg-\[\#0FA3A3\]\/10.px-4.py-2.rounded-full.mb-8.border.border-\[\#0FA3A3\]\/30.animate-fadeInUp {
     margin-top: 11%;
 }
