@@ -52,7 +52,7 @@ To see how machines and systems communicate on the shop floor, explore our <a hr
     featured_image: Blog1,
     publish_date: '2024-07-04',
     seo_meta_title: 'Industrial Communication Skills',
-    seo_description: 'Discover how communication drives efficiency and success in industrial operations.'
+    seo_description: 'Why clear, precise communication matters in industrial operations, the key skills involved, and how better communication improves safety and efficiency.'
   },
   {
     id: '2',
@@ -94,7 +94,7 @@ Embracing IIoT business models enables organisations to unlock new revenue strea
     featured_image: Blog2,
     publish_date: '2024-05-08',
     seo_meta_title: 'Industrial IoT Business Models: A Journey into Innovation',
-    seo_description: 'Explore innovative business models emerging with the rise of Industrial IoT.'
+    seo_description: 'How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.'
   },
   {
     id: '3',
@@ -133,7 +133,7 @@ OEE dashboards empower manufacturers to optimise production and maximise efficie
     featured_image: Blog3,
     publish_date: '2023-08-11',
     seo_meta_title: 'Boost Productivity with OEE Dashboard',
-    seo_description: 'Learn how OEE dashboards help industries optimise productivity and efficiency.'
+    seo_description: 'How an OEE dashboard tracks real-time performance, visualises losses and analyses downtime and root causes to help manufacturers boost productivity.'
   },
   {
     id: '4',
@@ -170,7 +170,7 @@ To learn more, read <a href="/blogs/plc-scada-and-iiot-understanding-their-roles
     featured_image: Blog4,
     publish_date: '2023-08-08',
     seo_meta_title: 'Smart Alarm Management in SCADA Systems',
-    seo_description: 'Discover how smart alarm management improves safety and efficiency in SCADA systems.'
+    seo_description: 'How smart alarm management in SCADA cuts alarm floods and operator fatigue, prioritises critical alarms and uses analytics to improve plant safety.'
   },
   {
     id: '5',
@@ -208,7 +208,7 @@ IIoT transforms industrial lightning control, protecting personnel and infrastru
     featured_image: Blog5,
     publish_date: '2023-08-04',
     seo_meta_title: 'How IIoT Amplifies Lighting Control',
-    seo_description: 'Explore how IIoT is revolutionising industrial lightning control for safety and efficiency.'
+    seo_description: 'How IIoT improves industrial lightning protection with real-time monitoring, strike prediction, remote surge control and facility system integration.'
   },
   {
     id: '6',
@@ -257,7 +257,7 @@ To put energy data to work, explore our <a href="/products/smart-ems">SmartEMS e
     featured_image: Blog6,
     publish_date: '2024-02-20',
     seo_meta_title: 'Energy Management Systems for Efficiency',
-    seo_description: 'Learn how energy management systems help organisations become more efficient.'
+    seo_description: 'What an energy management system (EMS) is, its key features, and how real-time energy monitoring cuts costs, supports ISO 50001 and boosts efficiency.'
   },
   {
     id: '7',
@@ -301,7 +301,7 @@ While challenges exist, with strategic planning and support from experts like Te
     featured_image: Blog7,
     publish_date: '2024-02-25',
     seo_meta_title: 'Challenges in Implementing Industry 4.0',
-    seo_description: 'Understand the key challenges of implementing Industry 4.0 in India.'
+    seo_description: 'Key challenges of implementing Industry 4.0 in India, from infrastructure and costs to skill gaps, cybersecurity and legacy systems, and how to overcome them.'
   },
   {
     id: '8',
@@ -342,7 +342,7 @@ Technoviz Automation guides industries through this transformation, bridging the
     featured_image: Blog8,
     publish_date: '2024-03-01',
     seo_meta_title: 'Transformation from Industry 3.0 to 4.0',
-    seo_description: 'Explore the transition from Industry 3.0 to Industry 4.0 and its implications.'
+    seo_description: 'How manufacturers move from Industry 3.0 automation to connected Industry 4.0, with the key drivers, five practical steps and benefits of the transition.'
   },
   {
     id: '9',
@@ -380,7 +380,7 @@ Embracing Industry 4.0 with Technoviz Automation's expertise positions businesse
     featured_image: Blog9,
     publish_date: '2024-03-05',
     seo_meta_title: 'Industry 4.0 Overview',
-    seo_description: 'Learn how Industry 4.0 integrates technologies like IoT, AI, and robotics.'
+    seo_description: 'An overview of Industry 4.0, its core technologies like IIoT, AI and robotics, its impact on industries and the benefits for manufacturers adopting it.'
   },
   {
     id: '10',
@@ -418,6 +418,6 @@ With supportive policies and innovative solutions from companies like Technoviz 
     featured_image: Blog10,
     publish_date: '2024-03-10',
     seo_meta_title: 'Future of IIoT in India',
-    seo_description: 'Discover how Industrial IoT is shaping the future of industries in India.'
+    seo_description: 'The future of IIoT in India, covering growth drivers like Make in India and 5G, trends such as edge computing and AI, and key opportunities and challenges.'
   }
 ];

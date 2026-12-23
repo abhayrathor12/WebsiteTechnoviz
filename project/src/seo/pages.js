@@ -142,7 +142,7 @@ export const SERVICE_SEO = {
   },
   "iiot": {
     "title": "Industrial IoT Services | Technoviz Automation",
-    "description": "Unite industrial processes with cutting-edge connectivity, data analytics, and automation."
+    "description": "Industrial IoT services that connect machines and sensors to the cloud, with mobile access, real-time data and dashboards for predictive maintenance."
   },
   "industrial-communication": {
     "title": "Industrial Communication Solutions | Technoviz Automation",
@@ -158,11 +158,11 @@ export const SERVICE_SEO = {
   },
   "ai-manufacturing": {
     "title": "AI in Manufacturing Solutions | Technoviz Automation",
-    "description": "Leverage AI to optimize operations, predict failures, and enhance productivity."
+    "description": "AI solutions for manufacturing, including predictive maintenance, computer vision quality inspection and AI-driven dashboards that track OEE and KPIs."
   },
   "smart-industry-readiness-index": {
     "title": "Smart Industry Readiness Index (SIRI) | Technoviz Automation",
-    "description": "Assess, benchmark, and accelerate your Industry 4.0 transformation journey."
+    "description": "Assess your factory's Industry 4.0 maturity with a Smart Industry Readiness Index (SIRI) assessment, benchmark against industry and get a clear roadmap."
   }
 };
 
@@ -199,61 +199,61 @@ export const LOCAL_BLOG_SEO = {
   "industrial-communication-skills": {
     "title": "Industrial Communication Skills",
     "seoTitle": "Industrial Communication Skills | Technoviz Automation",
-    "description": "Discover how communication drives efficiency and success in industrial operations.",
+    "description": "Why clear, precise communication matters in industrial operations, the key skills involved, and how better communication improves safety and efficiency.",
     "date": "2024-07-04"
   },
   "industrial-iot-business-models": {
     "title": "Industrial IoT Business Models: A Journey into Innovation",
     "seoTitle": "Industrial IoT Business Models: A Journey into Innovation",
-    "description": "Explore innovative business models emerging with the rise of Industrial IoT.",
+    "description": "How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.",
     "date": "2024-05-08"
   },
   "boost-productivity-with-oeedashboard": {
     "title": "Boost Productivity with Overall Equipment Efficiency Dashboard",
     "seoTitle": "Boost Productivity with OEE Dashboard | Technoviz Automation",
-    "description": "Learn how OEE dashboards help industries optimise productivity and efficiency.",
+    "description": "How an OEE dashboard tracks real-time performance, visualises losses and analyses downtime and root causes to help manufacturers boost productivity.",
     "date": "2023-08-11"
   },
   "smart-alarm-management-scada": {
     "title": "Enhance Operational Efficiency and Safety with Smart Alarm Management in SCADA Systems",
     "seoTitle": "Smart Alarm Management in SCADA Systems",
-    "description": "Discover how smart alarm management improves safety and efficiency in SCADA systems.",
+    "description": "How smart alarm management in SCADA cuts alarm floods and operator fatigue, prioritises critical alarms and uses analytics to improve plant safety.",
     "date": "2023-08-08"
   },
   "iiot-amplified-lighting-control": {
     "title": "How Using IIoT Has Amplified the Lighting Control",
     "seoTitle": "How IIoT Amplifies Lighting Control | Technoviz Automation",
-    "description": "Explore how IIoT is revolutionising industrial lightning control for safety and efficiency.",
+    "description": "How IIoT improves industrial lightning protection with real-time monitoring, strike prediction, remote surge control and facility system integration.",
     "date": "2023-08-04"
   },
   "energy-management-system-efficiency": {
     "title": "How Does Energy Management System Help in Efficiency in Organisations",
     "seoTitle": "Energy Management Systems for Efficiency",
-    "description": "Learn how energy management systems help organisations become more efficient.",
+    "description": "What an energy management system (EMS) is, its key features, and how real-time energy monitoring cuts costs, supports ISO 50001 and boosts efficiency.",
     "date": "2024-02-20"
   },
   "challenges-in-industry-4-0": {
     "title": "Challenges in Implementing Industry 4.0",
     "seoTitle": "Challenges in Implementing Industry 4.0",
-    "description": "Understand the key challenges of implementing Industry 4.0 in India.",
+    "description": "Key challenges of implementing Industry 4.0 in India, from infrastructure and costs to skill gaps, cybersecurity and legacy systems, and how to overcome them.",
     "date": "2024-02-25"
   },
   "transformation-industry-3-to-4": {
     "title": "Transformation Industry 3.0 to Industry 4.0",
     "seoTitle": "Transformation from Industry 3.0 to 4.0",
-    "description": "Explore the transition from Industry 3.0 to Industry 4.0 and its implications.",
+    "description": "How manufacturers move from Industry 3.0 automation to connected Industry 4.0, with the key drivers, five practical steps and benefits of the transition.",
     "date": "2024-03-01"
   },
   "industry-4-0": {
     "title": "Industry 4.0",
     "seoTitle": "Industry 4.0 Overview | Technoviz Automation",
-    "description": "Learn how Industry 4.0 integrates technologies like IoT, AI, and robotics.",
+    "description": "An overview of Industry 4.0, its core technologies like IIoT, AI and robotics, its impact on industries and the benefits for manufacturers adopting it.",
     "date": "2024-03-05"
   },
   "future-of-iiot-in-india": {
     "title": "Future of IIoT in India",
     "seoTitle": "Future of IIoT in India | Technoviz Automation",
-    "description": "Discover how Industrial IoT is shaping the future of industries in India.",
+    "description": "The future of IIoT in India, covering growth drivers like Make in India and 5G, trends such as edge computing and AI, and key opportunities and challenges.",
     "date": "2024-03-10"
   }
 };

@@ -169,7 +169,7 @@ export const services: Service[] = [
     hero_image: aiinn,
     title: 'AI in Manufacturing',
     short_description:
-      'Leverage AI to optimize operations, predict failures, and enhance productivity.',
+      'AI solutions for manufacturing, including predictive maintenance, computer vision quality inspection and AI-driven dashboards that track OEE and KPIs.',
     long_description:
       'Our AI in Manufacturing solutions bring the power of artificial intelligence and machine learning to the heart of your industrial processes. By analyzing production data, equipment behavior, and quality parameters, our AI models can predict failures before they happen, identify inefficiencies, and suggest optimal operating conditions. We integrate real-time dashboards, intelligent alerts, and performance analytics to help you make data-driven decisions. From predictive maintenance to process optimization, our AI systems unlock new levels of productivity and innovation across your manufacturing ecosystem.',
     medium_description:'Our AI-powered solutions help industries optimize operations, predict equipment failures, and unlock valuable insights from production data.',
@@ -447,7 +447,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog1,
     publish_date: '2024-02-01',
     seo_meta_title: 'Industrial Communication Skills',
-    seo_description: 'Discover how communication drives efficiency and success in industrial operations.'
+    seo_description: 'Why clear, precise communication matters in industrial operations, the key skills involved, and how better communication improves safety and efficiency.'
   },
   {
     id: '2',
@@ -460,7 +460,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog2,
     publish_date: '2024-02-05',
     seo_meta_title: 'Industrial IoT Business Models: A Journey into Innovation',
-    seo_description: 'Explore innovative business models emerging with the rise of Industrial IoT.'
+    seo_description: 'How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.'
   },
   {
     id: '3',
@@ -473,7 +473,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog3,
     publish_date: '2024-02-10',
     seo_meta_title: 'Boost Productivity with OEE Dashboard',
-    seo_description: 'Learn how OEE dashboards help industries optimise productivity and efficiency.'
+    seo_description: 'How an OEE dashboard tracks real-time performance, visualises losses and analyses downtime and root causes to help manufacturers boost productivity.'
   },
   {
     id: '4',
@@ -486,7 +486,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog4,
     publish_date: '2024-02-15',
     seo_meta_title: 'Smart Alarm Management in SCADA Systems',
-    seo_description: 'Discover how smart alarm management improves safety and efficiency in SCADA systems.'
+    seo_description: 'How smart alarm management in SCADA cuts alarm floods and operator fatigue, prioritises critical alarms and uses analytics to improve plant safety.'
   },
   {
     id: '5',
@@ -512,7 +512,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog6,
     publish_date: '2024-02-20',
     seo_meta_title: 'Energy Management Systems for Efficiency',
-    seo_description: 'Learn how energy management systems help organisations become more efficient.'
+    seo_description: 'What an energy management system (EMS) is, its key features, and how real-time energy monitoring cuts costs, supports ISO 50001 and boosts efficiency.'
   },
   {
     id: '7',
@@ -525,7 +525,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog7,
     publish_date: '2024-02-25',
     seo_meta_title: 'Challenges in Implementing Industry 4.0',
-    seo_description: 'Understand the key challenges of implementing Industry 4.0 in India.'
+    seo_description: 'Key challenges of implementing Industry 4.0 in India, from infrastructure and costs to skill gaps, cybersecurity and legacy systems, and how to overcome them.'
   },
   {
     id: '8',
@@ -538,7 +538,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog8,
     publish_date: '2024-03-01',
     seo_meta_title: 'Transformation from Industry 3.0 to 4.0',
-    seo_description: 'Explore the transition from Industry 3.0 to Industry 4.0 and its implications.'
+    seo_description: 'How manufacturers move from Industry 3.0 automation to connected Industry 4.0, with the key drivers, five practical steps and benefits of the transition.'
   },
   {
     id: '9',
@@ -551,7 +551,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog9,
     publish_date: '2024-03-05',
     seo_meta_title: 'Industry 4.0 Overview',
-    seo_description: 'Learn how Industry 4.0 integrates technologies like IoT, AI, and robotics.'
+    seo_description: 'An overview of Industry 4.0, its core technologies like IIoT, AI and robotics, its impact on industries and the benefits for manufacturers adopting it.'
   },
   {
     id: '10',
@@ -564,7 +564,7 @@ export const blogPosts: BlogPost[] = [
     featured_image: Blog10,
     publish_date: '2024-03-10',
     seo_meta_title: 'Future of IIoT in India',
-    seo_description: 'Discover how Industrial IoT is shaping the future of industries in India.'
+    seo_description: 'The future of IIoT in India, covering growth drivers like Make in India and 5G, trends such as edge computing and AI, and key opportunities and challenges.'
   }
 ];
 
