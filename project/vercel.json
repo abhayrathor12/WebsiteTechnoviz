@@ -27,7 +27,15 @@
     { "source": "/experiences", "destination": "/case-studies", "permanent": true },
     { "source": "/projects", "destination": "/case-studies", "permanent": true },
     { "source": "/challenges-in-implementing-industry-4-0", "destination": "/blogs/challenges-in-industry-4-0", "permanent": true },
-    { "source": "/digital-revolution-industry-4-0-book", "destination": "/book", "permanent": true }
+    { "source": "/digital-revolution-industry-4-0-book", "destination": "/book", "permanent": true },
+    { "source": "/assets/Image(.*)\\.pdf", "destination": "/brochures/visionai-brochure.pdf", "permanent": true },
+    { "source": "/assets/(.*)Utility360(.*)\\.pdf", "destination": "/brochures/utility360-brochure.pdf", "permanent": true },
+    { "source": "/assets/(.*)SmartEMS(.*)\\.pdf", "destination": "/brochures/smartems-brochure.pdf", "permanent": true },
+    { "source": "/assets/(.*)ARVR(.*)\\.pdf", "destination": "/brochures/immersix-ar-vr-training-brochure.pdf", "permanent": true },
+    { "source": "/assets/(.*)OEE(.*)\\.pdf", "destination": "/brochures/oee-dashboard-brochure.pdf", "permanent": true },
+    { "source": "/assets/(.*)Quality(.*)\\.pdf", "destination": "/brochures/digital-checksheet-brochure.pdf", "permanent": true },
+    { "source": "/assets/SIRI(.*)\\.pdf", "destination": "/brochures/siri-brochure.pdf", "permanent": true },
+    { "source": "/assets/Technoviz(.*)Automation-(.*)\\.pdf", "destination": "/brochures/technoviz-company-profile.pdf", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://websitebackend.pythonanywhere.com/sitemap.xml" },

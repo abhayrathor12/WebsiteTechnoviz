@@ -1,7 +1,7 @@
 import React from 'react';
 import kapilsir from "../public/k3n.jpg";
 import siri from "../public/siri.jpg";
-import siripdf from "../public/SIRI.pdf";
+const siripdf = "/brochures/siri-brochure.pdf"; // file lives in public/brochures (fixed URL)
 import { Award, CheckCircle, Target, Download, BadgeCheck } from 'lucide-react';
 
 export default function SIRIComponent() {

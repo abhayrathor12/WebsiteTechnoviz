@@ -17,12 +17,12 @@ import {
 } from "lucide-react";
 
 import siri from "../public/siri.jpg";
-import quality from "../pdfs/Technoviz Quality Inspection brochure.pdf"
-import utility from "../pdfs/Technibiz Utility360 Brochure.pdf"
-import ems from "../pdfs/Technobiz SmartEMS brochure.pdf"
-import arvr from "../pdfs/Technoviz ARVR Application Brochure.pdf"
-import oee from "../pdfs/Technoviz OEE Dashboard brochure.pdf"
-import image from "../pdfs/Image Processing System - Technoviz Automation.pdf"
+const quality = "/brochures/digital-checksheet-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const utility = "/brochures/utility360-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const ems = "/brochures/smartems-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const arvr = "/brochures/immersix-ar-vr-training-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const oee = "/brochures/oee-dashboard-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const image = "/brochures/visionai-brochure.pdf"; // file lives in public/brochures (fixed URL)
 
 
 import digital_image from '../public/Digitization.webp';

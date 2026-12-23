@@ -7,13 +7,13 @@ import vid2 from "../public/vid3.mp4"
 import whatwedo from "../public/image122.webp"
 import about from "../public/about2.jpg"
 import our from "../public/comp01.webp"
-import tech from "../pdfs/Technoviz Automation.pdf"
-import quality from "../pdfs/Technoviz Quality Inspection brochure.pdf"
-import utility from "../pdfs/Technibiz Utility360 Brochure.pdf"
-import ems from "../pdfs/Technobiz SmartEMS brochure.pdf"
-import arvr from "../pdfs/Technoviz ARVR Application Brochure.pdf"
-import oee from "../pdfs/Technoviz OEE Dashboard brochure.pdf"
-import image from "../pdfs/Image Processing System - Technoviz Automation.pdf"
+const tech = "/brochures/technoviz-company-profile.pdf"; // file lives in public/brochures (fixed URL)
+const quality = "/brochures/digital-checksheet-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const utility = "/brochures/utility360-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const ems = "/brochures/smartems-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const arvr = "/brochures/immersix-ar-vr-training-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const oee = "/brochures/oee-dashboard-brochure.pdf"; // file lives in public/brochures (fixed URL)
+const image = "/brochures/visionai-brochure.pdf"; // file lives in public/brochures (fixed URL)
 import g1 from "../public/g1.webp"
 import g2 from "../public/g2.webp"
 import g3 from "../public/g3.webp"
