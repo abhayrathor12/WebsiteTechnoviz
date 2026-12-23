@@ -97,45 +97,6 @@ Embracing IIoT business models enables organisations to unlock new revenue strea
     seo_description: 'How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.'
   },
   {
-    id: '3',
-    title: 'Boost Productivity with Overall Equipment Efficiency Dashboard',
-    slug: 'boost-productivity-with-oeedashboard',
-    author: 'Technoviz Automation',
-    excerpt: 'In today’s competitive industrial landscape, optimising operational efficiency is essential.',
-    body: `
-In today’s competitive industrial landscape, optimising operational efficiency is essential for businesses to stay ahead. One valuable tool that aids in achieving this goal is the Overall Equipment Efficiency – OEE dashboard.
-
-## Real-time Performance Metrics
-The dashboard provides real-time OEE metrics — availability, performance, and quality — allowing continuous monitoring.
-
-## Visualisation of Losses
-Graphical representation of losses helps identify inefficiencies and prioritise corrective actions.
-
-## Downtime Analysis
-Insights into unplanned stoppages allow targeted minimisation and preventive maintenance.
-
-## Historical Trend Analysis
-Historical OEE tracking identifies long-term patterns and recurring issues, supporting continuous improvement.
-
-## Root Cause Analysis
-Integrating data from logs and quality systems uncovers the reasons behind inefficiencies, guiding process optimisation.
-
-## Benefits of an OEE Dashboard
-- Performance Visibility  
-- Continuous Improvement  
-- Resource Optimization  
-- Reduced Downtime  
-- Enhanced Decision-Making
-
-OEE dashboards empower manufacturers to optimise production and maximise efficiency.
-    `,
-    tags: ['Productivity', 'OEE', 'Dashboard'],
-    featured_image: Blog3,
-    publish_date: '2023-08-11',
-    seo_meta_title: 'Boost Productivity with OEE Dashboard',
-    seo_description: 'How an OEE dashboard tracks real-time performance, visualises losses and analyses downtime and root causes to help manufacturers boost productivity.'
-  },
-  {
     id: '4',
     title: 'Enhance Operational Efficiency and Safety with Smart Alarm Management in SCADA Systems',
     slug: 'smart-alarm-management-scada',

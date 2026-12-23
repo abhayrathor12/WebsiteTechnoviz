@@ -41,6 +41,10 @@ export interface Product {
   long_description?:string;
   key_features?:string[];
   all_images?:string[];
+  /** Always-visible content sections shown below the tabs (heading + paragraphs/bullets) */
+  content_sections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  /** Common questions shown as visible Q&A on the product page */
+  faqs?: { q: string; a: string }[];
 }
 
 export interface CaseStudy {

@@ -185,8 +185,8 @@ export const PRODUCT_SEO = {
     "description": "AI-driven energy management solution for real-time monitoring, sustainability reporting, optimization, and smarter carbon footprint tracking."
   },
   "oee-dashboard": {
-    "title": "OEE Dashboard - Production Efficiency | Technoviz Automation",
-    "description": "Boost productivity with real-time OEE dashboards offering live insights, downtime analysis, and customizable manufacturing metrics."
+    "title": "OEE Dashboard Software – Real-Time OEE Monitoring",
+    "description": "Real-time OEE dashboard software that connects to any PLC, sensor or IoT gateway to track availability, performance, quality and downtime. Cloud or on-premise."
   },
   "vision-ai": {
     "title": "VisionAI - AI Visual Inspection | Technoviz Automation",
@@ -207,12 +207,6 @@ export const LOCAL_BLOG_SEO = {
     "seoTitle": "Industrial IoT Business Models: A Journey into Innovation",
     "description": "How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.",
     "date": "2024-05-08"
-  },
-  "boost-productivity-with-oeedashboard": {
-    "title": "Boost Productivity with Overall Equipment Efficiency Dashboard",
-    "seoTitle": "Boost Productivity with OEE Dashboard | Technoviz Automation",
-    "description": "How an OEE dashboard tracks real-time performance, visualises losses and analyses downtime and root causes to help manufacturers boost productivity.",
-    "date": "2023-08-11"
   },
   "smart-alarm-management-scada": {
     "title": "Enhance Operational Efficiency and Safety with Smart Alarm Management in SCADA Systems",

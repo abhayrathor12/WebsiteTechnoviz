@@ -463,19 +463,6 @@ export const blogPosts: BlogPost[] = [
     seo_description: 'How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.'
   },
   {
-    id: '3',
-    title: 'Boost Productivity with Overall Equipment Efficiency Dashboard',
-    slug: 'boost-productivity-with-oeedashboard',
-    author: 'Technoviz Automation',
-    excerpt: 'In today’s competitive industrial landscape, optimising operational efficiency is essential.',
-    body: 'Full blog content here...',
-    tags: ['Productivity', 'OEE', 'Dashboard'],
-    featured_image: Blog3,
-    publish_date: '2024-02-10',
-    seo_meta_title: 'Boost Productivity with OEE Dashboard',
-    seo_description: 'How an OEE dashboard tracks real-time performance, visualises losses and analyses downtime and root causes to help manufacturers boost productivity.'
-  },
-  {
     id: '4',
     title: 'Enhance Operational Efficiency and Safety with Smart Alarm Management in SCADA Systems',
     slug: 'smart-alarm-management-scada',

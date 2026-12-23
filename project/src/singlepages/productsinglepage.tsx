@@ -290,6 +290,40 @@ const SingleProductPage = () => {
           )}
         </div>
 
+        {/* Always-visible content + common questions (readable without clicking tabs) */}
+        {(product.content_sections?.length || product.faqs?.length) ? (
+          <div className="mt-16 max-w-4xl">
+            {product.content_sections?.map((sec, i) => (
+              <section key={i} className={sec.heading ? "mb-10" : "-mt-6 mb-10"}>
+                {sec.heading && <h2 className="text-3xl font-bold text-[#203f78] mb-4">{sec.heading}</h2>}
+                {sec.paragraphs?.map((p, j) => (
+                  <p key={j} className="text-gray-700 text-lg leading-relaxed mb-4">{p}</p>
+                ))}
+                {sec.bullets && (
+                  <ul className="space-y-3">
+                    {sec.bullets.map((b, j) => (
+                      <ListItem key={j} icon={CheckCircle}>{b}</ListItem>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {product.faqs && product.faqs.length > 0 && (
+              <section className="mb-10">
+                <h2 className="text-3xl font-bold text-[#203f78] mb-6">{product.name}: common questions</h2>
+                <div className="space-y-4">
+                  {product.faqs.map((f, i) => (
+                    <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                      <h3 className="font-semibold text-lg text-gray-900 mb-2">{f.q}</h3>
+                      <p className="text-gray-700 leading-relaxed">{f.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        ) : null}
+
         {/* Video Section */}
         <div className="mt-16 mb-16">
           <div className="text-center mb-8">

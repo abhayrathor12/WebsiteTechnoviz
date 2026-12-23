@@ -664,6 +664,71 @@ The platform also includes automated data collection, event logging, and report 
       'Warehousing and logistics centers',
       'Smart industrial campuses',
     ],
+
+    content_sections: [
+      {
+        heading: 'What is OEE and how is it calculated?',
+        paragraphs: [
+          'OEE (Overall Equipment Effectiveness) measures how much of your planned production time is truly productive. It combines three factors into one score:',
+        ],
+        bullets: [
+          'Availability: run time divided by planned production time. It drops with breakdowns, changeovers and unplanned stops.',
+          'Performance: actual output compared with the ideal cycle time. It drops with slow cycles and minor stoppages.',
+          'Quality: good parts divided by total parts produced. It drops with scrap and rework.',
+        ],
+      },
+      {
+        heading: '',
+        paragraphs: [
+          'OEE = Availability × Performance × Quality. For example, a machine with 90% availability, 95% performance and 98% quality has an OEE of about 84%. The OEE Dashboard calculates all three factors automatically from live machine data, so you never have to work it out by hand.',
+        ],
+      },
+      {
+        heading: 'What the OEE Dashboard shows',
+        bullets: [
+          'Live OEE, availability, performance and quality for every machine, line and plant',
+          'Downtime tracking with reason codes, so you know why each stop happened',
+          'Production count against target and actual cycle times',
+          'Shift-wise and daily OEE reports, generated automatically',
+          'A multi-plant view to compare performance across sites',
+          'Email and SMS alerts when a machine stops or OEE falls below target',
+        ],
+      },
+      {
+        heading: 'Works with your existing machines',
+        paragraphs: [
+          'The OEE Dashboard connects to any PLC brand, as well as sensors and IoT gateways, using standard industrial protocols such as Modbus. Machines without a PLC can be connected through sensors or an IoT gateway, so older equipment can be monitored alongside new lines.',
+        ],
+      },
+      {
+        heading: 'Cloud or on-premise',
+        paragraphs: [
+          'Run the OEE Dashboard in the cloud for anywhere access, or install it on a server at your plant when production data must stay on site. Teams can check OEE and alerts from a mobile phone, export data to Excel, and connect the dashboard to ERP systems.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is an OEE dashboard?',
+        a: 'An OEE dashboard is software that shows Overall Equipment Effectiveness in real time. It collects data from your machines and displays availability, performance, quality and downtime for each machine, line and shift, so teams can see and fix losses as they happen.',
+      },
+      {
+        q: 'What is a good OEE score?',
+        a: 'An OEE of 85% is widely considered world class, while many plants start between 40% and 60% when they first measure it. The most useful target is steady improvement from your own baseline.',
+      },
+      {
+        q: 'Does the OEE Dashboard work with my existing PLCs and machines?',
+        a: 'Yes. It connects to any PLC, to sensors and to IoT gateways using protocols such as Modbus, so you can monitor both new and older machines without replacing them.',
+      },
+      {
+        q: 'Can the OEE Dashboard run on-premise?',
+        a: 'Yes. It is available both as a cloud solution and as an on-premise installation on your own server.',
+      },
+      {
+        q: 'Can I see OEE on my phone?',
+        a: 'Yes. The dashboard works on mobile, and you can receive email and SMS alerts when a machine stops or OEE drops below target.',
+      },
+    ],
   },
   {
     id: 'vision-ai',
