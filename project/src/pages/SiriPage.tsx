@@ -20,7 +20,6 @@ import {
   Scale,
   Search,
   Settings,
-  ShieldCheck,
   Star,
   Target,
   TrendingUp,
@@ -1129,13 +1128,6 @@ export default function SiriPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <span className="inline-flex items-center gap-2 rounded-xl border border-[#ddaf26]/60 bg-white px-3 py-2.5">
-                <ShieldCheck size={16} className="text-[#203f78]" />
-                <span className="text-xs text-gray-500">Assessor ID</span>
-                <span className="text-xs font-bold tracking-wide text-[#203f78]">150126SN003</span>
-              </span>
-            </div>
           </div>
 
           {/* Centre: photo */}
@@ -1148,10 +1140,15 @@ export default function SiriPage() {
               loading="lazy"
             />
 
-            {/* Floating badge */}
-            <div className="absolute -bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#0d1f44] px-4 py-2 text-white shadow-xl ring-4 ring-white">
-              <Award size={16} className="text-[#ddaf26]" />
-              <span className="text-xs sm:text-sm font-semibold">Certified SIRI Assessor</span>
+            {/* Floating badge: title + assessor ID */}
+            <div className="absolute -bottom-7 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#0d1f44] px-4 py-2 text-white shadow-xl ring-4 ring-white">
+              <Award size={20} className="shrink-0 text-[#ddaf26]" />
+              <span className="flex flex-col leading-tight">
+                <span className="text-xs sm:text-sm font-semibold">Certified SIRI Assessor</span>
+                <span className="mt-0.5 text-[10px] sm:text-[11px] text-white/70">
+                  Assessor ID <span className="font-bold tracking-wide text-[#ddaf26]">150126SN003</span>
+                </span>
+              </span>
             </div>
           </div>
 
