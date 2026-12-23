@@ -5,7 +5,6 @@ import { useInView } from "react-intersection-observer";
 import Hero from "../components/Hero";
 
 // Lazy load sections
-const CapabilitiesStrip = lazy(() => import("../components/CapabilitiesStrip"));
 const ServicesOverview = lazy(() => import("../components/ServicesOverview"));
 const ProductsSection = lazy(() => import("../components/ProductsSection"));
 const CaseStudiesSection = lazy(() => import("../components/CaseStudiesSection"));
@@ -59,7 +58,6 @@ const HomePage: React.FC = () => {
                 </SectionLoader>
               )}
             </div>
-            <CapabilitiesStrip />
             <ClientSection />
             <CIO />
           </SectionLoader>
