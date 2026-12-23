@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "./MainLayout";
 import BlankLayout from "./BlankLayout";
@@ -12,6 +12,7 @@ const ProductsPage = lazy(() => import("./pages/ProductsPage"));
 const BlogPages = lazy(() => import("./pages/BlogPages"));
 const Casestudies = lazy(() => import("./pages/Casestudies"));
 const SingleServicePage = lazy(() => import("./singlepages/servicesinglepage"));
+const SiriPage = lazy(() => import("./pages/SiriPage"));
 const SingleProductPage = lazy(() => import("./singlepages/productsinglepage"));
 const SingleBlogPage = lazy(() => import("./singlepages/blogsinglepage"));
 const CompanyPage = lazy(() => import("./pages/company"));
@@ -46,6 +47,9 @@ const App: React.FC = () => {
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
+          {/* SIRI has its own standalone page; the old services address forwards to it */}
+          <Route path="/siri" element={<SiriPage />} />
+          <Route path="/services/smart-industry-readiness-index" element={<Navigate to="/siri" replace />} />
           <Route path="/services/:slug" element={<SingleServicePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/products" element={<ProductsPage />} />

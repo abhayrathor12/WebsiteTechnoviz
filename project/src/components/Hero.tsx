@@ -49,7 +49,7 @@ const services = [
     ],
     color: 'from-indigo-500 to-indigo-600',
     cta: 'Assess Readiness',
-    link: '/services/smart-industry-readiness-index'
+    link: '/siri'
   },
   {
     icon: Wifi,

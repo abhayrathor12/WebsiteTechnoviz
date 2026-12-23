@@ -118,6 +118,10 @@ export const PAGE_SEO = {
     "title": "AI in Manufacturing Masterclass – Live Online | Technoviz",
     "description": "Live 1-day AI masterclass for manufacturing: predictive AI to reduce downtime, Generative AI & RAG, AI agents and PLC/SCADA data. Live demos + certificate."
   },
+  "/siri": {
+    "title": "Smart Industry Readiness Index (SIRI) | Technoviz Automation",
+    "description": "Assess, benchmark, and accelerate your Industry 4.0 transformation journey."
+  },
   "/verify-certificate": {
     "title": "Verify a Certificate | Technoviz Automation",
     "description": "Check a Smart Manufacturing & AI Masterclass certificate issued by Technoviz Automation. Enter the Certificate ID or scan the QR code on the certificate."

@@ -143,6 +143,7 @@ const Header: React.FC = () => {
     { name: "Home", path: "/", hasDropdown: false, isHoverOnly: false },
     { name: "Services", path: "/services", hasDropdown: true, isHoverOnly: false },
     { name: "Solutions", path: "/products", hasDropdown: true, isHoverOnly: false },
+    { name: "SIRI", path: "/siri", hasDropdown: false, isHoverOnly: false },
     { name: "Insights", path: "/case-studies", hasDropdown: false, isHoverOnly: false },
     { name: "Company", path: "/company", hasDropdown: false, isHoverOnly: false },
     { name: "Learning", path: "/learning", hasDropdown: true, isHoverOnly: false },
