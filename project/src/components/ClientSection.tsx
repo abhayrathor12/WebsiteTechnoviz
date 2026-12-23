@@ -78,10 +78,6 @@ const Clients = () => {
     {
       src: SMS,
       alt: "SMS"
-    },
-    {
-      src: "https://dreamstechnologies.com/wp-content/uploads/2025/05/probitycare-logo-1.png",
-      alt: "Probity Care"
     }
   ];
 
