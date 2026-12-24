@@ -1,41 +1,76 @@
-import { lazy } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, StaticRouter, Routes, Route, Navigate, matchPath } from "react-router-dom";
+import { lazyPage, type PreloadablePage } from "./prerender";
 
 import MainLayout from "./MainLayout";
 import BlankLayout from "./BlankLayout";
 
 // Pages. The homepage loads right away; every other page downloads only when visited.
 import HomePage from "./pages/HomePage";
-const ServicesPage = lazy(() => import("./pages/ServicesPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const ProductsPage = lazy(() => import("./pages/ProductsPage"));
-const BlogPages = lazy(() => import("./pages/BlogPages"));
-const Casestudies = lazy(() => import("./pages/Casestudies"));
-const SingleServicePage = lazy(() => import("./singlepages/servicesinglepage"));
-const SiriPage = lazy(() => import("./pages/SiriPage"));
-const SingleProductPage = lazy(() => import("./singlepages/productsinglepage"));
-const SingleBlogPage = lazy(() => import("./singlepages/blogsinglepage"));
-const CompanyPage = lazy(() => import("./pages/company"));
-const BookPage = lazy(() => import("./pages/bookpage"));
-const CoePage = lazy(() => import("./pages/coepage"));
-const PythonPage = lazy(() => import("./pages/pythonpage"));
-const ReactPage = lazy(() => import("./pages/reactpage"));
-const AzurePage = lazy(() => import("./pages/Azurepage"));
-const NetworkingPage = lazy(() => import("./pages/networkingpage"));
-const MysqlPage = lazy(() => import("./pages/mysqlpage"));
-const AndroidPage = lazy(() => import("./pages/andriodpage"));
-const KnowledgePage = lazy(() => import("./pages/knowledgepage"));
-const Webinar = lazy(() => import("./pages/Webinar"));
-const Paymentpage = lazy(() => import("./pages/PaymentPage"));
-const MQTTDashboard = lazy(() => import("./pages/MqttDashboard"));
-const MasterclassPage = lazy(() => import("./pages/Masterclass"));
-const PortalApp = lazy(() => import("./portal/PortalApp"));
-const VerifyCertificatePage = lazy(() => import("./pages/VerifyCertificatePage"));
+const ServicesPage = lazyPage(() => import("./pages/ServicesPage"));
+const ContactPage = lazyPage(() => import("./pages/ContactPage"));
+const ProductsPage = lazyPage(() => import("./pages/ProductsPage"));
+const BlogPages = lazyPage(() => import("./pages/BlogPages"));
+const Casestudies = lazyPage(() => import("./pages/Casestudies"));
+const SingleServicePage = lazyPage(() => import("./singlepages/servicesinglepage"));
+const SiriPage = lazyPage(() => import("./pages/SiriPage"));
+const SingleProductPage = lazyPage(() => import("./singlepages/productsinglepage"));
+const SingleBlogPage = lazyPage(() => import("./singlepages/blogsinglepage"));
+const CompanyPage = lazyPage(() => import("./pages/company"));
+const BookPage = lazyPage(() => import("./pages/bookpage"));
+const CoePage = lazyPage(() => import("./pages/coepage"));
+const PythonPage = lazyPage(() => import("./pages/pythonpage"));
+const ReactPage = lazyPage(() => import("./pages/reactpage"));
+const AzurePage = lazyPage(() => import("./pages/Azurepage"));
+const NetworkingPage = lazyPage(() => import("./pages/networkingpage"));
+const MysqlPage = lazyPage(() => import("./pages/mysqlpage"));
+const AndroidPage = lazyPage(() => import("./pages/andriodpage"));
+const KnowledgePage = lazyPage(() => import("./pages/knowledgepage"));
+const Webinar = lazyPage(() => import("./pages/Webinar"));
+const Paymentpage = lazyPage(() => import("./pages/PaymentPage"));
+const MQTTDashboard = lazyPage(() => import("./pages/MqttDashboard"));
+const MasterclassPage = lazyPage(() => import("./pages/Masterclass"));
+const PortalApp = lazyPage(() => import("./portal/PortalApp"));
+const VerifyCertificatePage = lazyPage(() => import("./pages/VerifyCertificatePage"));
 // Components
 import ScrollToTop from "./components/ScrollToTop";
-const Ideathon = lazy(() => import("./pages/IdeathonPage"));
-const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
-const App: React.FC = () => {
+const Ideathon = lazyPage(() => import("./pages/IdeathonPage"));
+const NotFoundPage = lazyPage(() => import("./pages/NotFoundPage"));
+// Pages whose code is fetched before React takes over a prerendered page (see main.tsx)
+const PRELOAD: [string, PreloadablePage<any>][] = [
+  ["/services", ServicesPage],
+  ["/siri", SiriPage],
+  ["/services/:slug", SingleServicePage],
+  ["/contact", ContactPage],
+  ["/products", ProductsPage],
+  ["/products/:slug", SingleProductPage],
+  ["/blogs", BlogPages],
+  ["/blogs/:slug", SingleBlogPage],
+  ["/case-studies", Casestudies],
+  ["/company", CompanyPage],
+  ["/book", BookPage],
+  ["/coe", CoePage],
+  ["/python", PythonPage],
+  ["/react", ReactPage],
+  ["/azure", AzurePage],
+  ["/network", NetworkingPage],
+  ["/mysql", MysqlPage],
+  ["/android", AndroidPage],
+  ["/learning", KnowledgePage],
+  ["/Smart-Manufacturing-AI-Masterclass", MasterclassPage],
+  ["/verify-certificate", VerifyCertificatePage],
+];
+
+/** Downloads the code for the page at this address (no-op for the homepage). */
+export function preloadRoute(pathname: string): Promise<void> {
+  const hit = PRELOAD.find(([path]) => matchPath({ path, end: true, caseSensitive: false }, pathname));
+  return hit ? hit[1].preload() : Promise.resolve();
+}
+
+/** `url` is only passed while prerendering at build time; in the browser the address bar is used. */
+const App: React.FC<{ url?: string }> = ({ url }) => {
+  const Router = url
+    ? ({ children }: { children: React.ReactNode }) => <StaticRouter location={url}>{children}</StaticRouter>
+    : BrowserRouter;
   return (
     <Router>
       <ScrollToTop />
