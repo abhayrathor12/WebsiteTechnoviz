@@ -35,15 +35,37 @@ const PAGE_PATHS = new Map(Object.keys(PAGE_SEO).map((path) => [path.toLowerCase
 
 let cachedTemplate = null;
 
+// A request can reach this function through Vercel's own deployment address (for example
+// Vercel's screenshot bot), and that address is password-protected: fetching files from it
+// returns Vercel's "Log in" page with status 200. So every file fetched below is checked
+// before it is used or cached, and the public site address is tried as a fallback.
+const originsFor = (origin) => [...new Set([origin, SITE_URL])];
+const isAppShell = (html) => html.includes('<div id="root"></div>') && html.includes("/assets/");
+const isFragment = (html) => !/<html[\s>]|<!doctype/i.test(html.slice(0, 2000));
+
+async function fetchChecked(origin, file, isValid, parse = (r) => r.text()) {
+  for (const base of originsFor(origin)) {
+    try {
+      const res = await fetch(`${base}/${file}`, { signal: AbortSignal.timeout(4000) });
+      if (!res.ok) continue;
+      const body = await parse(res);
+      if (isValid(body)) return body;
+      console.error(`Ignored ${base}/${file}: not the expected content (protected deployment URL?)`);
+    } catch (err) {
+      console.error(`Could not fetch ${base}/${file}:`, err.message);
+    }
+  }
+  return null;
+}
+
 async function getTemplate(origin) {
   if (cachedTemplate) return cachedTemplate;
   // The empty app shell. The build renames index.html to shell.html (scripts/prerender.mjs) so
   // that "/" also comes through this function; index.html is the fallback for a plain vite build.
-  // Both are static files, so Vercel serves them directly and doesn't loop back here.
   for (const file of ["shell.html", "index.html"]) {
-    const res = await fetch(`${origin}/${file}`);
-    if (res.ok) {
-      cachedTemplate = await res.text();
+    const html = await fetchChecked(origin, file, isAppShell);
+    if (html) {
+      cachedTemplate = html;
       return cachedTemplate;
     }
   }
@@ -58,14 +80,19 @@ const prerenderCache = new Map();
 async function getPrerendered(origin, path) {
   try {
     if (!prerenderManifest) {
-      const res = await fetch(`${origin}/prerender/manifest.json`, { signal: AbortSignal.timeout(3000) });
-      prerenderManifest = res.ok ? await res.json() : {};
+      const manifest = await fetchChecked(
+        origin,
+        "prerender/manifest.json",
+        (m) => m && typeof m === "object" && !Array.isArray(m),
+        (r) => r.json()
+      );
+      // If it can't be read, prerendering is simply off for this instance (pages work as before)
+      prerenderManifest = manifest || {};
     }
     const file = prerenderManifest[path.toLowerCase()];
     if (!file) return null;
     if (!prerenderCache.has(file)) {
-      const res = await fetch(`${origin}/prerender/${file}`, { signal: AbortSignal.timeout(3000) });
-      prerenderCache.set(file, res.ok ? await res.text() : null);
+      prerenderCache.set(file, await fetchChecked(origin, `prerender/${file}`, isFragment));
     }
     return prerenderCache.get(file);
   } catch (err) {

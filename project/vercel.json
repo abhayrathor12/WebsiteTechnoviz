@@ -10,6 +10,7 @@
     { "source": "/ai-masterclass", "destination": "/Smart-Manufacturing-AI-Masterclass", "permanent": true },
     { "source": "/services/smart-industry-readiness-index", "destination": "/siri", "permanent": true },
     { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/home-demo", "destination": "/", "permanent": true },
     { "source": "/blog", "destination": "/blogs", "permanent": true },
     { "source": "/knowledge", "destination": "/learning", "permanent": true },
