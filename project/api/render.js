@@ -35,70 +35,13 @@ const PAGE_PATHS = new Map(Object.keys(PAGE_SEO).map((path) => [path.toLowerCase
 
 let cachedTemplate = null;
 
-// A request can reach this function through Vercel's own deployment address (for example
-// Vercel's screenshot bot), and that address is password-protected: fetching files from it
-// returns Vercel's "Log in" page with status 200. So every file fetched below is checked
-// before it is used or cached, and the public site address is tried as a fallback.
-const originsFor = (origin) => [...new Set([origin, SITE_URL])];
-const isAppShell = (html) => html.includes('<div id="root"></div>') && html.includes("/assets/");
-const isFragment = (html) => !/<html[\s>]|<!doctype/i.test(html.slice(0, 2000));
-
-async function fetchChecked(origin, file, isValid, parse = (r) => r.text()) {
-  for (const base of originsFor(origin)) {
-    try {
-      const res = await fetch(`${base}/${file}`, { signal: AbortSignal.timeout(4000) });
-      if (!res.ok) continue;
-      const body = await parse(res);
-      if (isValid(body)) return body;
-      console.error(`Ignored ${base}/${file}: not the expected content (protected deployment URL?)`);
-    } catch (err) {
-      console.error(`Could not fetch ${base}/${file}:`, err.message);
-    }
-  }
-  return null;
-}
-
 async function getTemplate(origin) {
   if (cachedTemplate) return cachedTemplate;
-  // The empty app shell. The build renames index.html to shell.html (scripts/prerender.mjs) so
-  // that "/" also comes through this function; index.html is the fallback for a plain vite build.
-  for (const file of ["shell.html", "index.html"]) {
-    const html = await fetchChecked(origin, file, isAppShell);
-    if (html) {
-      cachedTemplate = html;
-      return cachedTemplate;
-    }
-  }
-  throw new Error("Could not load the app shell (shell.html / index.html)");
-}
-
-// Prerendered page text (built by scripts/prerender.mjs into /prerender/). The manifest
-// lists which pages have one, so other pages never trigger a lookup.
-let prerenderManifest = null;
-const prerenderCache = new Map();
-
-async function getPrerendered(origin, path) {
-  try {
-    if (!prerenderManifest) {
-      const manifest = await fetchChecked(
-        origin,
-        "prerender/manifest.json",
-        (m) => m && typeof m === "object" && !Array.isArray(m),
-        (r) => r.json()
-      );
-      // If it can't be read, prerendering is simply off for this instance (pages work as before)
-      prerenderManifest = manifest || {};
-    }
-    const file = prerenderManifest[path.toLowerCase()];
-    if (!file) return null;
-    if (!prerenderCache.has(file)) {
-      prerenderCache.set(file, await fetchChecked(origin, `prerender/${file}`, isFragment));
-    }
-    return prerenderCache.get(file);
-  } catch (err) {
-    console.error(`No prerendered HTML for ${path}:`, err);
-    return null; // the page still works: React renders it in the browser as before
-  }
+  // index.html is a static file, so Vercel serves it directly and doesn't loop back here
+  const res = await fetch(`${origin}/index.html`);
+  if (!res.ok) throw new Error(`Could not load index.html (${res.status})`);
+  cachedTemplate = await res.text();
+  return cachedTemplate;
 }
 
 async function fetchJson(url) {
@@ -343,9 +286,6 @@ function renderHtml(template, page) {
     html = html
       .replace("</head>", `    ${SSR_STYLE}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
-  } else if (page.prerendered) {
-    // The page as the app draws it, built at deploy time (function replacement: the HTML may contain "$")
-    html = html.replace('<div id="root"></div>', () => `<div id="root">${page.prerendered}</div>`);
   }
   return html;
 }
@@ -377,7 +317,6 @@ export default async function handler(req, res) {
 
   const found = Boolean(page);
   if (!found) page = { ...NOT_FOUND, path };
-  else if (!page.post && !page.posts) page.prerendered = await getPrerendered(origin, page.path || path);
 
   res.statusCode = found ? 200 : 404;
   res.setHeader("Content-Type", "text/html; charset=utf-8");

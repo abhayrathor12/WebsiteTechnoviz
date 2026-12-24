@@ -3,7 +3,6 @@ import { PAGE_SEO } from "../seo/pages.js";
 import React, { Suspense, lazy } from "react";
 import { useInView } from "react-intersection-observer";
 import Hero from "../components/Hero";
-import { IS_PRERENDER } from "../prerender";
 
 // Lazy load sections
 const ServicesOverview = lazy(() => import("../components/ServicesOverview"));
@@ -40,7 +39,7 @@ const HomePage: React.FC = () => {
 
       {/* Products Section */}
       <div ref={productsRef}>
-        {(productsInView || IS_PRERENDER) && (
+        {productsInView && (
           <SectionLoader>
             <ProductsSection />
           </SectionLoader>
@@ -49,11 +48,11 @@ const HomePage: React.FC = () => {
 
       {/* Services Overview */}
       <div ref={servicesRef}>
-        {(servicesInView || IS_PRERENDER) && (
+        {servicesInView && (
           <SectionLoader>
             <ServicesOverview />
             <div ref={siriref}>
-              {(siriInView || IS_PRERENDER) && (
+              {siriInView && (
                 <SectionLoader>
                   <SIRI />
                 </SectionLoader>
@@ -67,7 +66,7 @@ const HomePage: React.FC = () => {
 
       {/* Case Studies */}
       <div ref={casesRef}>
-        {(casesInView || IS_PRERENDER) && (
+        {casesInView && (
           <SectionLoader>
             <CaseStudiesSection />
           </SectionLoader>
@@ -78,7 +77,7 @@ const HomePage: React.FC = () => {
 
       {/* Book Section */}
       <div ref={bookRef}>
-        {(bookInView || IS_PRERENDER) && (
+        {bookInView && (
           <SectionLoader>
             <Book />
           </SectionLoader>
@@ -86,7 +85,7 @@ const HomePage: React.FC = () => {
       </div>
        {/* Blogs - second last */}
       <div ref={blogsRef}>
-        {(blogsInView || IS_PRERENDER) && (
+        {blogsInView && (
           <SectionLoader>
             <BlogsSection />
           </SectionLoader>
@@ -95,7 +94,7 @@ const HomePage: React.FC = () => {
 
       {/* FAQ - last section */}
       <div ref={faqRef}>
-        {(faqInView || IS_PRERENDER) && (
+        {faqInView && (
           <SectionLoader>
             <FAQ />
           </SectionLoader>
