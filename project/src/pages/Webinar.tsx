@@ -269,7 +269,7 @@ const WebinarPage: React.FC = () => {
                         onChange={(option) => field.onChange(option?.value)}
                         menuPlacement="bottom"
                         menuPosition="fixed"
-                        menuPortalTarget={document.body}
+                        menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
                         styles={{
                           control: (base) => ({
                             ...base,

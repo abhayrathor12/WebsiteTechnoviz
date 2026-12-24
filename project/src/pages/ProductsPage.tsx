@@ -7,6 +7,9 @@ import { products } from "../data/mockData";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
+// Screen width; while prerendering at build time there is no screen, so use a desktop width
+const viewportWidth = () => (typeof window === "undefined" ? 1280 : window.innerWidth);
+
 const ProductsPage: React.FC = () => {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   
@@ -255,8 +258,8 @@ const ProductsPage: React.FC = () => {
                         className="absolute w-8 h-8 md:w-12 md:h-12 lg:w-16 lg:h-16"
                         animate={{
                           rotate: 360,
-                          x: Math.cos((product.angle * Math.PI) / 180) * (window.innerWidth < 768 ? 70 : window.innerWidth < 1024 ? 90 : 110),
-                          y: Math.sin((product.angle * Math.PI) / 180) * (window.innerWidth < 768 ? 70 : window.innerWidth < 1024 ? 90 : 110)
+                          x: Math.cos((product.angle * Math.PI) / 180) * (viewportWidth() < 768 ? 70 : viewportWidth() < 1024 ? 90 : 110),
+                          y: Math.sin((product.angle * Math.PI) / 180) * (viewportWidth() < 768 ? 70 : viewportWidth() < 1024 ? 90 : 110)
                         }}
                         transition={{
                           rotate: { duration: 10, repeat: Infinity, ease: "linear" },

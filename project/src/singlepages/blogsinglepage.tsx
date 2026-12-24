@@ -167,21 +167,32 @@ type FullBlogPost = BlogPost & {
 
 const SingleBlogPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const [blogPost, setBlogPost] = useState<FullBlogPost | null>(null);
+  // Posts that live in the code are shown straight away, so their text is also in the
+  // prerendered page; posts from the blog API are loaded below.
+  const localPost = (mockBlogPosts.find((p) => p.slug === slug) as FullBlogPost | undefined) ?? null;
+  const [blogPost, setBlogPost] = useState<FullBlogPost | null>(localPost);
   const [allPosts, setAllPosts] = useState<FullBlogPost[]>(mockBlogPosts);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!localPost);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const loadBlog = async () => {
       if (!slug) return;
 
+      // 1. Check mock data first (instant, no loading screen)
+      const mockPost = mockBlogPosts.find((p) => p.slug === slug);
+      if (mockPost) {
+        setBlogPost(mockPost as FullBlogPost);
+        setError(null);
+        setLoading(false);
+        return;
+      }
+
       try {
         setLoading(true);
         setError(null);
 
-        // 1. Check mock data first (instant)
-        let post = mockBlogPosts.find((p) => p.slug === slug);
+        let post: FullBlogPost | undefined;
 
         // 2. If not found in mock, try API
         if (!post) {

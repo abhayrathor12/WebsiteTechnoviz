@@ -13,8 +13,20 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outFile = path.join(root, "api", "_generated", "site-files.js");
 
-// Pages to prerender
-export const PRERENDER_PATHS = ["/", "/products/oee-dashboard", "/services/iiot"];
+// Pages to prerender: every page listed in src/seo/pages.js (so a new page gets prerendered as
+// soon as it has its title and description there), except the ones below.
+const SKIP = new Set([
+  "/blogs", // its list of posts is already added by api/render.js
+  "/verify-certificate", // a lookup tool, nothing to read
+  "/services/smart-industry-readiness-index", // forwards to /siri
+]);
+const seo = await import(pathToFileURL(path.join(root, "src", "seo", "pages.js")).href);
+const allPaths = [
+  ...Object.entries(seo.PAGE_SEO).filter(([, page]) => !page.noindex).map(([p]) => p),
+  ...Object.keys(seo.SERVICE_SEO).map((slug) => `/services/${slug}`),
+  ...Object.keys(seo.PRODUCT_SEO).map((slug) => `/products/${slug}`),
+  ...Object.keys(seo.LOCAL_BLOG_SEO).map((slug) => `/blogs/${slug}`),
+].filter((p) => !SKIP.has(p));
 
 // Serve the homepage through api/render.js too (Vercel would otherwise send the static
 // dist/index.html for "/" and skip the page text). api/render.js uses shell.html as its template.
@@ -37,8 +49,10 @@ const writeBundle = (pages) => {
 const cleanUp = () => fs.rmSync(path.join(root, "dist-prerender"), { recursive: true, force: true });
 
 let render;
+let mod;
 try {
-  ({ render } = await import(pathToFileURL(path.join(root, "dist-prerender", "entry-prerender.js")).href));
+  mod = await import(pathToFileURL(path.join(root, "dist-prerender", "entry-prerender.js")).href);
+  ({ render } = mod);
 } catch (err) {
   console.error("PRERENDER SKIPPED: the prerender bundle could not load (usually browser-only code", err);
   console.error("running at import time). Pages will render in the browser as before.");
@@ -63,6 +77,13 @@ function tidy(html) {
     .replace(/<video\b(?![^>]*\bpreload=)/g, '<video preload="none"')
     .replace(/<source\b[^>]*>/g, (tag) => tag.replace(/\ssrc=/, " data-prerender-src="));
 }
+
+// A prerendered page needs its code fetched before React takes over (else a spinner would
+// flash over the text), so pages missing from PRELOAD in App.tsx are left as they are.
+const PRERENDER_PATHS = allPaths.filter((p) => mod.canPreload(p));
+const notPreloadable = allPaths.filter((p) => !mod.canPreload(p));
+if (notPreloadable.length)
+  console.warn(`prerender: skipped (add to PRELOAD in src/App.tsx to prerender): ${notPreloadable.join(", ")}`);
 
 const done = [];
 const failed = [];

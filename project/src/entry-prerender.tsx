@@ -3,7 +3,9 @@
 import { renderToPipeableStream } from "react-dom/server";
 import { Writable } from "node:stream";
 import { HelmetProvider } from "react-helmet-async";
-import App from "./App";
+import App, { canPreload } from "./App";
+
+export { canPreload };
 
 export function render(url: string): Promise<string> {
   return new Promise((resolve, reject) => {

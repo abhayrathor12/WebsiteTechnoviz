@@ -7,6 +7,9 @@ import { Link } from 'react-router-dom';
 import { CaseStudy } from '../types';
 import { fetchBlogs, BlogPost } from "../data/blogAPI";
 
+// Screen width; while prerendering at build time there is no screen, so use a desktop width
+const viewportWidth = () => (typeof window === "undefined" ? 1280 : window.innerWidth);
+
 const POSTS_PER_LOAD = 3;
 const INITIAL_POSTS = 4;
 
@@ -35,16 +38,16 @@ const CaseStudyAnimation = () => {
             key={i}
             className="absolute bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-2 md:p-4 shadow-xl"
             style={{
-              width: window.innerWidth < 768 ? '80px' : '120px',
-              height: window.innerWidth < 768 ? '100px' : '160px',
+              width: viewportWidth() < 768 ? '80px' : '120px',
+              height: viewportWidth() < 768 ? '100px' : '160px',
               transform: `
                 rotateY(${rotation + i * 60}deg)
-                translateZ(${window.innerWidth < 768 ? '80px' : '120px'}px)
-                translateY(${Math.sin(rotation * 0.01 + i * 2) * (window.innerWidth < 768 ? 15 : 30)}px)
+                translateZ(${viewportWidth() < 768 ? '80px' : '120px'}px)
+                translateY(${Math.sin(rotation * 0.01 + i * 2) * (viewportWidth() < 768 ? 15 : 30)}px)
               `,
               transformStyle: 'preserve-3d',
-              left: `${50 + Math.cos(i * Math.PI / 3) * (window.innerWidth < 768 ? 20 : 30)}%`,
-              top: `${50 + Math.sin(i * Math.PI / 3) * (window.innerWidth < 768 ? 20 : 30)}%`,
+              left: `${50 + Math.cos(i * Math.PI / 3) * (viewportWidth() < 768 ? 20 : 30)}%`,
+              top: `${50 + Math.sin(i * Math.PI / 3) * (viewportWidth() < 768 ? 20 : 30)}%`,
               animation: `float ${3 + i * 0.5}s ease-in-out infinite`,
               animationDelay: `${i * 0.2}s`
             }}

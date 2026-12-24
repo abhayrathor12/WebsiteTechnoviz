@@ -58,7 +58,15 @@ const PRELOAD: [string, PreloadablePage<any>][] = [
   ["/learning", KnowledgePage],
   ["/Smart-Manufacturing-AI-Masterclass", MasterclassPage],
   ["/verify-certificate", VerifyCertificatePage],
+  ["/Webinar-Registration", Webinar],
+  ["/Ideathon", Ideathon],
+  ["/Aurex-Webinar-Registration", Paymentpage],
 ];
+
+/** True if the code for the page at this address can be fetched in advance (used by the prerender build). */
+export function canPreload(pathname: string): boolean {
+  return pathname === "/" || PRELOAD.some(([path]) => matchPath({ path, end: true, caseSensitive: false }, pathname));
+}
 
 /** Downloads the code for the page at this address (no-op for the homepage). */
 export function preloadRoute(pathname: string): Promise<void> {
