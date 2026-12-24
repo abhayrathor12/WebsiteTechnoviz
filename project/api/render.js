@@ -33,15 +33,56 @@ const NOT_FOUND = {
 // Canonical page paths, looked up case-insensitively (React Router ignores case too)
 const PAGE_PATHS = new Map(Object.keys(PAGE_SEO).map((path) => [path.toLowerCase(), path]));
 
-let cachedTemplate = null;
+// The page shell and the prerendered page text come from api/_generated/site-files.js,
+// which the build writes (scripts/prerender.mjs) and Vercel packs into this function.
+// So the function always uses files from its own deployment and downloads nothing.
+// (Downloading them at runtime caused two outages: Vercel's password-protected deployment
+// address returned its login page, and right after a deploy the public address still
+// served the previous version.)
+let bundled; // undefined = not loaded yet, null = not available
+const isAppShell = (html) =>
+  typeof html === "string" && html.includes('<div id="root"></div>') && html.includes("/assets/");
+
+async function getBundled() {
+  if (bundled === undefined) {
+    try {
+      const files = await import("./_generated/site-files.js");
+      bundled = isAppShell(files.shell) ? files : null;
+    } catch {
+      bundled = null;
+    }
+    if (!bundled) console.error("api/_generated/site-files.js missing or invalid: using the fallback");
+  }
+  return bundled;
+}
+
+// Fallback only (e.g. a plain `vite build` without the prerender step): fetch the shell
+// from this deployment's own address, as the site did before, but never accept anything
+// that isn't the real app shell. No prerendered text is used in this case.
+let fetchedTemplate = null;
+async function fetchTemplate(origin) {
+  if (fetchedTemplate) return fetchedTemplate;
+  for (const file of ["shell.html", "index.html"]) {
+    try {
+      const res = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(4000) });
+      const html = res.ok ? await res.text() : "";
+      if (isAppShell(html)) return (fetchedTemplate = html);
+      if (res.ok) console.error(`Ignored ${origin}/${file}: not the app shell`);
+    } catch (err) {
+      console.error(`Could not fetch ${origin}/${file}:`, err.message);
+    }
+  }
+  throw new Error("Could not load the app shell (shell.html / index.html)");
+}
 
 async function getTemplate(origin) {
-  if (cachedTemplate) return cachedTemplate;
-  // index.html is a static file, so Vercel serves it directly and doesn't loop back here
-  const res = await fetch(`${origin}/index.html`);
-  if (!res.ok) throw new Error(`Could not load index.html (${res.status})`);
-  cachedTemplate = await res.text();
-  return cachedTemplate;
+  const files = await getBundled();
+  return files ? { html: files.shell, source: "bundled" } : { html: await fetchTemplate(origin), source: "fetched" };
+}
+
+async function getPrerendered(path) {
+  const files = await getBundled();
+  return (files && files.pages && files.pages[path.toLowerCase()]) || null;
 }
 
 async function fetchJson(url) {
@@ -286,6 +327,9 @@ function renderHtml(template, page) {
     html = html
       .replace("</head>", `    ${SSR_STYLE}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+  } else if (page.prerendered) {
+    // The page as the app draws it, built at deploy time (function replacement: the HTML may contain "$")
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${page.prerendered}</div>`);
   }
   return html;
 }
@@ -300,6 +344,7 @@ export default async function handler(req, res) {
   let template;
   try {
     template = await getTemplate(origin);
+    res.setHeader("X-Shell-Source", template.source);
   } catch (err) {
     console.error(err);
     res.statusCode = 502;
@@ -317,11 +362,12 @@ export default async function handler(req, res) {
 
   const found = Boolean(page);
   if (!found) page = { ...NOT_FOUND, path };
+  else if (!page.post && !page.posts) page.prerendered = await getPrerendered(page.path || path);
 
   res.statusCode = found ? 200 : 404;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   // Cached at Vercel's edge, so most visitors never wait for this function or the blog API
   const seconds = page.cacheSeconds || (found ? 600 : 60);
   res.setHeader("Cache-Control", `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=86400`);
-  res.end(renderHtml(template, page));
+  res.end(renderHtml(template.html, page));
 }
