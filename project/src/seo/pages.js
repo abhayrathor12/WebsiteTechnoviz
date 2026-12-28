@@ -225,9 +225,9 @@ export const LOCAL_BLOG_SEO = {
     "date": "2023-08-04"
   },
   "energy-management-system-efficiency": {
-    "title": "How Does Energy Management System Help in Efficiency in Organisations",
-    "seoTitle": "Energy Management Systems for Efficiency",
-    "description": "What an energy management system (EMS) is, its key features, and how real-time energy monitoring cuts costs, supports ISO 50001 and boosts efficiency.",
+    "title": "Industrial Energy Management System: A Complete Guide to Energy Monitoring",
+    "seoTitle": "Industrial Energy Management System: Complete Guide",
+    "description": "What an industrial energy management system is, which energy KPIs to track, how it connects to meters and PLCs, and how energy monitoring cuts factory costs.",
     "date": "2024-02-20"
   },
   "challenges-in-industry-4-0": {

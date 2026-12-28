@@ -490,16 +490,16 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: '6',
-    title: 'How Does Energy Management System Help in Efficiency in Organisations',
+    title: 'Industrial Energy Management System: A Complete Guide to Energy Monitoring',
     slug: 'energy-management-system-efficiency',
     author: 'Technoviz Automation',
-    excerpt: 'In an era where sustainable energy practices are gaining importance, EMS plays a crucial role.',
+    excerpt: 'What an industrial energy management system is, what it should measure, how it connects to your plant and how energy monitoring cuts costs.',
     body: 'Full blog content here...',
     tags: ['Energy', 'Efficiency', 'Sustainability'],
     featured_image: Blog6,
     publish_date: '2024-02-20',
-    seo_meta_title: 'Energy Management Systems for Efficiency',
-    seo_description: 'What an energy management system (EMS) is, its key features, and how real-time energy monitoring cuts costs, supports ISO 50001 and boosts efficiency.'
+    seo_meta_title: 'Industrial Energy Management System: Complete Guide',
+    seo_description: 'What an industrial energy management system is, which energy KPIs to track, how it connects to meters and PLCs, and how energy monitoring cuts factory costs.'
   },
   {
     id: '7',

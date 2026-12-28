@@ -676,8 +676,8 @@ Scalable and cloud-compatible, SmartEMS can manage multi-site operations while e
         ],
         links: [
           { to: '/products/utility360', label: 'See Utility360 for utility monitoring and control' },
-          { to: '/blogs/energy-management-system-efficiency', label: 'Read: what an energy management system is and how it helps' },
-          { to: '/blogs/energy-monitoring-in-manufacturing-turning-consumption-data-into-efficiency', label: 'Read: how energy monitoring turns consumption data into savings' },
+          { to: '/blogs/energy-management-system-efficiency', label: 'Read the complete guide to industrial energy management systems' },
+          { to: '/blogs/why-real-time-monitoring-is-essential-for-modern-manufacturing', label: 'Read why real-time monitoring is essential for modern manufacturing' },
         ],
       },
     ],
