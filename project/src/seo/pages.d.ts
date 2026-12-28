@@ -9,6 +9,7 @@ export interface LocalBlogMeta {
   seoTitle: string;
   description: string;
   date: string;
+  tags?: string[];
 }
 
 export const MASTERCLASS_EVENT: {

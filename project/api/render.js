@@ -21,6 +21,7 @@ import {
   SITE_URL,
   withBrand,
 } from "../src/seo/pages.js";
+import { pickRelated } from "../src/seo/related.js";
 
 const API_TIMEOUT_MS = 5000;
 
@@ -80,6 +81,23 @@ async function getTemplate(origin) {
   return files ? { html: files.shell, source: "bundled" } : { html: await fetchTemplate(origin), source: "fetched" };
 }
 
+// The site's real menu (header) and footer, taken from a prerendered blog page, so
+// blog posts from the blog API and the /blogs list carry the same links as every other page
+let chrome; // undefined = not looked up yet
+async function getChrome() {
+  if (chrome === undefined) {
+    chrome = null;
+    const files = await getBundled();
+    const pages = (files && files.pages) || {};
+    const source = pages["/blogs/industry-4-0"] || Object.entries(pages).find(([p]) => p.startsWith("/blogs/"))?.[1] || pages["/"];
+    const header = source && source.match(/<header[\s\S]*?<\/header>/);
+    const footer = source && source.match(/<footer[\s\S]*?<\/footer>/);
+    if (header && footer) chrome = { header: header[0], footer: footer[0] };
+    else console.error("Menu/footer not found in the prerendered pages: blog HTML is sent without them");
+  }
+  return chrome;
+}
+
 async function getPrerendered(path) {
   const files = await getBundled();
   return (files && files.pages && files.pages[path.toLowerCase()]) || null;
@@ -106,7 +124,14 @@ const formatDate = (date) =>
 
 // Blog bodies use simple Markdown: "## " headings, "- " bullet lists and **bold**
 function bodyToHtml(body = "") {
-  const inline = (text) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // Everything is escaped, then plain links written in the post (<a href="/...">text</a>, or an
+  // https:// address) are turned back into real links. No other HTML is let through.
+  const inline = (text) =>
+    escapeHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/&lt;a href=&quot;((?:\/|https:\/\/)[^\s<>]*?)&quot;&gt;(.*?)&lt;\/a&gt;/g, (match, href, label) =>
+        /&quot;|javascript:/i.test(href) ? match : `<a href="${href}">${label}</a>`
+      );
   const html = [];
   let inList = false;
   for (const raw of body.split("\n")) {
@@ -134,6 +159,16 @@ const sortNewestFirst = (posts) =>
   [...posts].sort((a, b) => new Date(b.publish_date) - new Date(a.publish_date));
 
 // Works out what this URL is and what to put in its HTML
+// Blog posts that live in the website code, in the same shape as posts from the blog API
+const localPostList = () =>
+  Object.entries(LOCAL_BLOG_SEO).map(([slug, post]) => ({
+    slug,
+    title: post.title,
+    excerpt: post.description,
+    publish_date: post.date,
+    tags: post.tags || [],
+  }));
+
 async function resolvePage(path) {
   const pagePath = PAGE_PATHS.get(path.toLowerCase());
 
@@ -141,13 +176,7 @@ async function resolvePage(path) {
     const page = { ...PAGE_SEO[pagePath], path: pagePath };
     try {
       const apiPosts = (await fetchJson(`${BLOG_API_URL}/`)) || [];
-      const localPosts = Object.entries(LOCAL_BLOG_SEO).map(([slug, post]) => ({
-        slug,
-        title: post.title,
-        excerpt: post.description,
-        publish_date: post.date,
-      }));
-      page.posts = sortNewestFirst([...apiPosts, ...localPosts]);
+      page.posts = sortNewestFirst([...apiPosts, ...localPostList()]);
     } catch (err) {
       console.error("Blog list unavailable:", err.message);
       page.cacheSeconds = 60;
@@ -171,9 +200,14 @@ async function resolvePage(path) {
     if (local) return { title: local.seoTitle, description: local.description, path, type: "article" };
 
     try {
-      const post = await fetchJson(`${BLOG_API_URL}/${encodeURIComponent(slug)}/`);
+      const [post, list] = await Promise.all([
+        fetchJson(`${BLOG_API_URL}/${encodeURIComponent(slug)}/`),
+        // Only used for "Related articles": the post is still shown if the list fails
+        fetchJson(`${BLOG_API_URL}/`).catch(() => []),
+      ]);
       if (!post) return null;
       return {
+        related: pickRelated(post, [...(Array.isArray(list) ? list : []), ...localPostList()]),
         title: withBrand(post.seo_meta_title || post.title),
         description: post.seo_description || post.excerpt,
         path: `/blogs/${post.slug}`,
@@ -273,8 +307,27 @@ const masterclassEvent = (url, description) => ({
 const jsonLd = (data, { keep = false } = {}) =>
   `<script${keep ? "" : " data-default-seo"} type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
+function relatedHtml(related) {
+  if (!related || !related.length) return "";
+  const items = related
+    .map((p) => `<li><a href="/blogs/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
+    .join("\n    ");
+  return `<section class="ssr-related">
+  <h2>Related articles</h2>
+  <ul>
+    ${items}
+  </ul>
+</section>`;
+}
+
 // Readable content shown until React loads; React replaces it on start-up
 function bodyContent(page) {
+  const content = mainContent(page);
+  if (!content || !page.chrome) return content;
+  return `<div class="App font-inter">${page.chrome.header}<main>${content}</main>${page.chrome.footer}</div>`;
+}
+
+function mainContent(page) {
   if (page.post) {
     const post = page.post;
     return `<article class="ssr">
@@ -283,6 +336,7 @@ function bodyContent(page) {
   <p class="ssr-lead">${escapeHtml(post.excerpt)}</p>
   ${post.featured_image ? `<img src="${escapeHtml(post.featured_image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" />` : ""}
   ${bodyToHtml(post.body)}
+  ${relatedHtml(page.related)}
   <p><a href="/blogs">More articles from ${SITE_NAME}</a></p>
 </article>`;
   }
@@ -313,6 +367,8 @@ const SSR_STYLE = `<style data-default-seo>
       .ssr a{color:#203f78}
       .ssr-meta{color:#6b7280;font-size:.9rem}
       .ssr-lead{font-size:1.15rem;color:#4b5563}
+      .ssr ul{padding-left:1.25rem;list-style:disc}
+      .ssr-related{margin-top:40px;padding-top:16px;border-top:1px solid #e5e7eb}
     </style>`;
 
 function renderHtml(template, page) {
@@ -326,7 +382,8 @@ function renderHtml(template, page) {
   if (content) {
     html = html
       .replace("</head>", `    ${SSR_STYLE}\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+      // (function replacement: the HTML may contain "$")
+      .replace('<div id="root"></div>', () => `<div id="root">${content}</div>`);
   } else if (page.prerendered) {
     // The page as the app draws it, built at deploy time (function replacement: the HTML may contain "$")
     html = html.replace('<div id="root"></div>', () => `<div id="root">${page.prerendered}</div>`);
@@ -363,6 +420,7 @@ export default async function handler(req, res) {
   const found = Boolean(page);
   if (!found) page = { ...NOT_FOUND, path };
   else if (!page.post && !page.posts) page.prerendered = await getPrerendered(page.path || path);
+  else page.chrome = await getChrome();
 
   res.statusCode = found ? 200 : 404;
   res.setHeader("Content-Type", "text/html; charset=utf-8");

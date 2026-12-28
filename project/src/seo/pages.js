@@ -204,54 +204,63 @@ export const LOCAL_BLOG_SEO = {
     "title": "Industrial Communication Skills",
     "seoTitle": "Industrial Communication Skills | Technoviz Automation",
     "description": "Why clear, precise communication matters in industrial operations, the key skills involved, and how better communication improves safety and efficiency.",
-    "date": "2024-07-04"
+    "date": "2024-07-04",
+    "tags": ["Industrial", "Communication", "Skills"]
   },
   "industrial-iot-business-models": {
     "title": "Industrial IoT Business Models: A Journey into Innovation",
     "seoTitle": "Industrial IoT Business Models: A Journey into Innovation",
     "description": "How Industrial IoT enables new business models such as product-as-a-service and outcome-based pricing, plus the IIoT reference architecture behind them.",
-    "date": "2024-05-08"
+    "date": "2024-05-08",
+    "tags": ["IIoT", "Business", "Innovation"]
   },
   "smart-alarm-management-scada": {
     "title": "Enhance Operational Efficiency and Safety with Smart Alarm Management in SCADA Systems",
     "seoTitle": "Smart Alarm Management in SCADA Systems",
     "description": "How smart alarm management in SCADA cuts alarm floods and operator fatigue, prioritises critical alarms and uses analytics to improve plant safety.",
-    "date": "2023-08-08"
+    "date": "2023-08-08",
+    "tags": ["SCADA", "Safety", "Efficiency"]
   },
   "iiot-amplified-lighting-control": {
     "title": "How Using IIoT Has Amplified the Lighting Control",
     "seoTitle": "How IIoT Amplifies Lighting Control | Technoviz Automation",
     "description": "How IIoT improves industrial lightning protection with real-time monitoring, strike prediction, remote surge control and facility system integration.",
-    "date": "2023-08-04"
+    "date": "2023-08-04",
+    "tags": ["IIoT", "Lighting Control", "Automation"]
   },
   "energy-management-system-efficiency": {
     "title": "Industrial Energy Management System: A Complete Guide to Energy Monitoring",
     "seoTitle": "Industrial Energy Management System: Complete Guide",
     "description": "What an industrial energy management system is, which energy KPIs to track, how it connects to meters and PLCs, and how energy monitoring cuts factory costs.",
-    "date": "2024-02-20"
+    "date": "2024-02-20",
+    "tags": ["Energy", "Efficiency", "Sustainability"]
   },
   "challenges-in-industry-4-0": {
     "title": "Challenges in Implementing Industry 4.0",
     "seoTitle": "Challenges in Implementing Industry 4.0",
     "description": "Key challenges of implementing Industry 4.0 in India, from infrastructure and costs to skill gaps, cybersecurity and legacy systems, and how to overcome them.",
-    "date": "2024-02-25"
+    "date": "2024-02-25",
+    "tags": ["Industry 4.0", "Challenges", "Automation"]
   },
   "transformation-industry-3-to-4": {
     "title": "Transformation Industry 3.0 to Industry 4.0",
     "seoTitle": "Transformation from Industry 3.0 to 4.0",
     "description": "How manufacturers move from Industry 3.0 automation to connected Industry 4.0, with the key drivers, five practical steps and benefits of the transition.",
-    "date": "2024-03-01"
+    "date": "2024-03-01",
+    "tags": ["Industry 3.0", "Industry 4.0", "Transformation"]
   },
   "industry-4-0": {
     "title": "Industry 4.0",
     "seoTitle": "Industry 4.0 Overview | Technoviz Automation",
     "description": "An overview of Industry 4.0, its core technologies like IIoT, AI and robotics, its impact on industries and the benefits for manufacturers adopting it.",
-    "date": "2024-03-05"
+    "date": "2024-03-05",
+    "tags": ["Industry 4.0", "Automation", "Technology"]
   },
   "future-of-iiot-in-india": {
     "title": "Future of IIoT in India",
     "seoTitle": "Future of IIoT in India | Technoviz Automation",
     "description": "The future of IIoT in India, covering growth drivers like Make in India and 5G, trends such as edge computing and AI, and key opportunities and challenges.",
-    "date": "2024-03-10"
+    "date": "2024-03-10",
+    "tags": ["IIoT", "Future", "India"]
   }
 };

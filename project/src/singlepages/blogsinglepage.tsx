@@ -19,6 +19,7 @@ import { blogPosts as mockBlogPosts } from "../data/singlepageblogdata";
 
 // Import API functions
 import { fetchBlogs, fetchBlogBySlug, BlogPost } from "../data/blogAPI";
+import { pickRelated } from "../seo/related.js";
 
 // --------------------
 // Helper: Parse content (unchanged from your original)
@@ -174,6 +175,24 @@ const SingleBlogPage = () => {
   const [allPosts, setAllPosts] = useState<FullBlogPost[]>(mockBlogPosts);
   const [loading, setLoading] = useState(!localPost);
   const [error, setError] = useState<string | null>(null);
+
+  // All posts (code + blog API), used to pick related articles
+  useEffect(() => {
+    let cancelled = false;
+    fetchBlogs()
+      .then((apiPosts) => {
+        if (cancelled || !apiPosts.length) return;
+        const localSlugs = new Set(mockBlogPosts.map((p) => p.slug));
+        setAllPosts([
+          ...(mockBlogPosts as FullBlogPost[]),
+          ...(apiPosts as FullBlogPost[]).filter((p) => !localSlugs.has(p.slug)),
+        ]);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const loadBlog = async () => {
@@ -518,9 +537,7 @@ const SingleBlogPage = () => {
                     Related Articles
                   </h3>
                   <div className="space-y-6">
-                    {allPosts
-                      .filter((post) => post.slug !== slug)
-                      .slice(0, 2)
+                    {pickRelated(blogPost, allPosts, 3)
                       .map((post, index) => (
                         <Link
                           key={index}
