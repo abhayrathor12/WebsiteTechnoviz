@@ -185,8 +185,8 @@ export const PRODUCT_SEO = {
     "description": "Replace paper check sheets with digital checklists. Track defects in real time, standardise inspections and create audit-ready compliance reports."
   },
   "smart-ems": {
-    "title": "SmartEMS - Energy Management System | Technoviz Automation",
-    "description": "AI-driven energy management solution for real-time monitoring, sustainability reporting, optimization, and smarter carbon footprint tracking."
+    "title": "SmartEMS – Industrial Energy Monitoring & Management System",
+    "description": "Monitor kWh, kVA, power factor and maximum demand live. SmartEMS connects to energy meters, PLCs and IoT gateways via Modbus, with alerts and CO₂ reports."
   },
   "oee-dashboard": {
     "title": "OEE Dashboard Software – Real-Time OEE Monitoring",

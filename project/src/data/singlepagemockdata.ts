@@ -510,6 +510,18 @@ Designed for scalability, Utility360 adapts to industrial plants, commercial com
       'Water treatment & wastewater plants',
       'HVAC and environmental control systems',
     ],
+
+    content_sections: [
+      {
+        heading: 'Utility360 or SmartEMS: which do you need?',
+        paragraphs: [
+          'Utility360 monitors your utilities and also controls them: lighting control by area, motor control and scheduling, alongside live tracking and predictive maintenance. If you only need to measure and report energy use, with kWh, power factor, maximum demand alerts and CO₂ reports, SmartEMS is the energy monitoring system built for that.',
+        ],
+        links: [
+          { to: '/products/smart-ems', label: 'See SmartEMS for industrial energy monitoring' },
+        ],
+      },
+    ],
   },
   {
     id: 'digital-checksheet',
@@ -566,9 +578,10 @@ With customizable templates and automated notifications, Digital Checksheet ensu
     id: 'smart-ems',
     icon: Battery,
     name: 'SmartEMS',
+    headline: 'SmartEMS – Industrial Energy Monitoring System',
     slug: 'smart-ems',
     tagline:
-      'AI-driven energy management solution for real-time monitoring, sustainability reporting, optimization, and smarter carbon footprint tracking.',
+      'Live energy monitoring for factories: see kWh, kVA, power factor and maximum demand for every meter, get alerts before penalties, and report energy per shift, per product and CO₂.',
     hero_image: emsimage1,
     all_images:[emsimage1,emsimage2,emsimage3,emsimage4],
     screenshots: [],
@@ -587,20 +600,20 @@ With customizable templates and automated notifications, Digital Checksheet ensu
 
     long_description: `SmartEMS is a cutting-edge Energy Management System that leverages IIoT and AI analytics to help industries monitor, optimize, and reduce energy consumption in real time. It connects directly to energy meters, PLCs, and equipment to collect granular data on electricity, water, gas, and compressed air usage, converting it into intuitive dashboards and actionable insights.
 
-With advanced algorithms for load forecasting and anomaly detection, SmartEMS predicts peak demands and automatically adjusts loads to minimize wastage. It offers sustainability tracking features to measure carbon footprint, generate compliance reports, and align with ESG goals. The system’s AI-driven recommendations empower managers to make data-backed decisions, leading to reduced operational costs and improved equipment life.
+With advanced algorithms for load forecasting and anomaly detection, SmartEMS predicts peak demands and alerts your team in time to shed loads and minimize wastage. It offers sustainability tracking features to measure carbon footprint, generate compliance reports, and align with ESG goals. The system’s AI-driven recommendations empower managers to make data-backed decisions, leading to reduced operational costs and improved equipment life.
 
 Scalable and cloud-compatible, SmartEMS can manage multi-site operations while ensuring centralized monitoring and benchmarking. By promoting responsible energy practices, it helps organizations achieve operational excellence, sustainability, and long-term competitiveness.`,
 
     key_features: [
       'Real-time monitoring of energy usage',
       'AI-powered analytics for optimization',
-      'Load management and balancing',
-      'Instant alerts for inefficiencies',
-      'Compliance and sustainability reporting',
+      'Maximum demand monitoring and alerts',
+      'Instant email and SMS alerts for inefficiencies',
+      'Compliance and sustainability (CO₂) reporting',
     ],
     benefits: [
       'Lower operational costs with optimized energy usage',
-      'Automate control and prevent energy waste',
+      'Spot energy waste such as idle running and leaks',
       'Gain preventive insights with predictive analytics',
       'Ensure compliance with environmental standards',
       'Support carbon footprint reduction initiatives',
@@ -611,6 +624,84 @@ Scalable and cloud-compatible, SmartEMS can manage multi-site operations while e
       'Municipal infrastructure',
       'Water treatment and wastewater plants',
       'HVAC & environmental management systems',
+    ],
+
+    content_sections: [
+      {
+        heading: 'What is industrial energy monitoring?',
+        paragraphs: [
+          'Industrial energy monitoring means measuring how much electricity, water, compressed air and gas your plant uses, live and machine by machine, instead of waiting for the monthly bill. When you can see where and when energy is used, you can find waste, avoid demand penalties and plan production around energy costs.',
+          'SmartEMS collects readings from your energy meters and sub-meters every few seconds and turns them into simple dashboards, alerts and reports for the plant, each department and each machine.',
+        ],
+      },
+      {
+        heading: 'What SmartEMS monitors',
+        bullets: [
+          'Live kWh, kVA and power factor for every meter and sub-meter',
+          'Maximum demand, with alerts before you cross your contract demand',
+          'Energy per shift and energy per product (specific energy consumption)',
+          'Water, compressed air and gas consumption alongside electricity',
+          'Carbon (CO₂) emission reports calculated from your energy use',
+          'Email and SMS alerts for high consumption, low power factor or unusual usage',
+          'Daily and monthly reports that export to Excel',
+          'A mobile view, so managers can check energy from anywhere',
+        ],
+      },
+      {
+        heading: 'Works with your existing meters and machines',
+        paragraphs: [
+          'SmartEMS connects to energy meters and sub-meters over Modbus RTU and Modbus TCP, and also reads data from PLCs and IoT gateways. You can start with the meters you already have and add more sub-meters later as you go deeper into each line or machine.',
+        ],
+      },
+      {
+        heading: 'Cloud or on-premise',
+        paragraphs: [
+          'Run SmartEMS in the cloud for access from any site and any device, or install it on a server at your plant when data must stay on your premises. Multi-site companies can compare plants side by side from one dashboard.',
+        ],
+      },
+      {
+        heading: 'How energy monitoring helps cut your electricity bill',
+        bullets: [
+          'Avoid maximum demand penalties by getting an alert before the limit is crossed',
+          'Keep power factor high and avoid low power factor charges',
+          'Find machines, compressors and lights that keep running when production stops',
+          'Compare energy per product across shifts, lines and plants to find the best practice',
+          'Back up energy-saving projects with before and after data',
+        ],
+      },
+      {
+        heading: 'SmartEMS or Utility360: which do you need?',
+        paragraphs: [
+          'SmartEMS is for monitoring and reporting energy use: it measures, alerts and reports. If you also want to control equipment, such as switching lighting by area, controlling motors or running schedules, Utility360 adds monitoring and control of your utilities.',
+        ],
+        links: [
+          { to: '/products/utility360', label: 'See Utility360 for utility monitoring and control' },
+          { to: '/blogs/energy-management-system-efficiency', label: 'Read: what an energy management system is and how it helps' },
+          { to: '/blogs/energy-monitoring-in-manufacturing-turning-consumption-data-into-efficiency', label: 'Read: how energy monitoring turns consumption data into savings' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is an energy monitoring system?',
+        a: 'An energy monitoring system collects live readings from energy meters and sub-meters and shows how much energy each plant, department and machine uses. It helps you find waste, track energy per product and receive alerts before costs go up.',
+      },
+      {
+        q: 'What is the difference between energy monitoring and an energy management system (EMS)?',
+        a: 'Energy monitoring is measuring and seeing your energy use. An energy management system builds on that with targets, alerts, reports and analysis so teams can act on the data. SmartEMS does both: it monitors every meter and gives you the alerts and reports to reduce consumption.',
+      },
+      {
+        q: 'Which meters and devices does SmartEMS work with?',
+        a: 'SmartEMS works with energy meters and sub-meters over Modbus RTU and Modbus TCP, and can also read data from PLCs and IoT gateways, so you can usually start with the meters you already have.',
+      },
+      {
+        q: 'Can SmartEMS warn me before I cross maximum demand?',
+        a: 'Yes. SmartEMS tracks maximum demand live and sends email or SMS alerts when demand gets close to your limit, so your team can reduce load in time.',
+      },
+      {
+        q: 'Is SmartEMS available on-premise?',
+        a: 'Yes. SmartEMS is available as a cloud solution and as an on-premise installation on your own server, with a mobile view and Excel reports in both.',
+      },
     ],
   },
   {

@@ -136,7 +136,7 @@ const SingleProductPage = () => {
                 <span className="bg-white/20 px-3 py-1 rounded-full text-sm">{product.category}</span>
                 <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-yellow-400" />)}</div>
               </div>
-              <h1 className="text-4xl lg:text-5xl font-bold mb-6">{product.name}</h1>
+              <h1 className="text-4xl lg:text-5xl font-bold mb-6">{product.headline ?? product.name}</h1>
               <p className="text-xl text-blue-100 mb-8">{product.tagline}</p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/contact" className="bg-white text-[#203f78] px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 flex items-center justify-center space-x-2">
@@ -303,6 +303,15 @@ const SingleProductPage = () => {
                   <ul className="space-y-3">
                     {sec.bullets.map((b, j) => (
                       <ListItem key={j} icon={CheckCircle}>{b}</ListItem>
+                    ))}
+                  </ul>
+                )}
+                {sec.links && (
+                  <ul className="mt-4 space-y-2">
+                    {sec.links.map((l, j) => (
+                      <li key={j}>
+                        <Link to={l.to} className="text-[#203f78] font-semibold underline hover:text-[#ddaf26]">{l.label} →</Link>
+                      </li>
                     ))}
                   </ul>
                 )}

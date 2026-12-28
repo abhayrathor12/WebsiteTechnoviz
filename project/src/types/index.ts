@@ -42,7 +42,9 @@ export interface Product {
   key_features?:string[];
   all_images?:string[];
   /** Always-visible content sections shown below the tabs (heading + paragraphs/bullets) */
-  content_sections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  content_sections?: { heading: string; paragraphs?: string[]; bullets?: string[]; links?: { to: string; label: string }[] }[];
+  /** Optional page heading (h1). Falls back to the product name. */
+  headline?: string;
   /** Common questions shown as visible Q&A on the product page */
   faqs?: { q: string; a: string }[];
 }
