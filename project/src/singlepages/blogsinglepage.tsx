@@ -20,6 +20,7 @@ import { blogPosts as mockBlogPosts } from "../data/singlepageblogdata";
 // Import API functions
 import { fetchBlogs, fetchBlogBySlug, BlogPost } from "../data/blogAPI";
 import { pickRelated } from "../seo/related.js";
+import { ORG_ID, WEBSITE_ID } from "../seo/pages.js";
 
 // --------------------
 // Helper: Parse content (unchanged from your original)
@@ -313,14 +314,16 @@ const SingleBlogPage = () => {
             headline: blogPost.title,
             description: blogPost.seo_description || blogPost.excerpt,
             image: blogPost.featured_image,
-            author: {
-              "@type": "Organization",
-              name: blogPost.author,
-              url: SITE_URL,
-            },
+            // Same data as the server copy in api/render.js (blogPosting)
+            author:
+              !blogPost.author || blogPost.author === "Technoviz Automation"
+                ? { "@type": "Organization", "@id": ORG_ID, name: "Technoviz Automation", url: SITE_URL }
+                : { "@type": "Person", name: blogPost.author },
             publisher: {
               "@type": "Organization",
+              "@id": ORG_ID,
               name: "Technoviz Automation",
+              url: SITE_URL,
               logo: {
                 "@type": "ImageObject",
                 url: `${SITE_URL}/logo.png`,
@@ -332,6 +335,7 @@ const SingleBlogPage = () => {
               "@type": "WebPage",
               "@id": `${SITE_URL}/blogs/${blogPost.slug}`,
             },
+            isPartOf: { "@id": WEBSITE_ID },
           })}
         </script>
       </SEO>

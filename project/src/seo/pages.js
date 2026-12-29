@@ -6,6 +6,10 @@
 export const SITE_URL = "https://www.technovizautomation.com";
 export const SITE_NAME = "Technoviz Automation";
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
+/** Fixed IDs for the company and the website in structured data, so every page refers to the
+ *  same company (the Organization block itself is in index.html, on every page) */
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 // The server-side renderer can be pointed at a local backend with the BLOG_API_URL variable
 export const BLOG_API_URL =
   (typeof process !== "undefined" && process.env.BLOG_API_URL) ||

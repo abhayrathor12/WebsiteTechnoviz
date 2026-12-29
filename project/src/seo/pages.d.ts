@@ -25,6 +25,8 @@ export const SITE_URL: string;
 export const SITE_NAME: string;
 export const DEFAULT_IMAGE: string;
 export const BLOG_API_URL: string;
+export const ORG_ID: string;
+export const WEBSITE_ID: string;
 export function withBrand(title: string): string;
 export function fitDescription(...parts: (string | undefined)[]): string;
 export const PAGE_SEO: Record<string, PageMeta>;

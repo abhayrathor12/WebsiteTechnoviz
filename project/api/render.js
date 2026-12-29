@@ -14,11 +14,13 @@ import {
   DEFAULT_IMAGE,
   LOCAL_BLOG_SEO,
   MASTERCLASS_EVENT,
+  ORG_ID,
   PAGE_SEO,
   PRODUCT_SEO,
   SERVICE_SEO,
   SITE_NAME,
   SITE_URL,
+  WEBSITE_ID,
   withBrand,
 } from "../src/seo/pages.js";
 import { pickRelated } from "../src/seo/related.js";
@@ -197,7 +199,14 @@ async function resolvePage(path) {
 
   if (section === "blogs") {
     const local = LOCAL_BLOG_SEO[slug];
-    if (local) return { title: local.seoTitle, description: local.description, path, type: "article" };
+    if (local)
+      return {
+        title: local.seoTitle,
+        description: local.description,
+        path: `/blogs/${slug}`,
+        type: "article",
+        localPost: { title: local.title, publish_date: local.date, author: SITE_NAME, tags: local.tags },
+      };
 
     try {
       const [post, list] = await Promise.all([
@@ -247,27 +256,18 @@ function headTags(page) {
     `<meta data-default-seo name="twitter:image" content="${escapeHtml(image)}" />`,
   ];
 
-  if (page.post) {
-    const post = page.post;
+  const post = page.post || page.localPost;
+  if (post) {
     tags.push(`<meta data-default-seo property="article:published_time" content="${escapeHtml(post.publish_date)}" />`);
-    const data = {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: page.description,
-      image,
-      author: { "@type": "Organization", name: post.author, url: SITE_URL },
-      publisher: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
-      },
-      datePublished: post.publish_date,
-      keywords: (post.tags || []).join(", "),
-      mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    };
-    tags.push(jsonLd(data));
+    tags.push(jsonLd(blogPosting(post, url, page.description, image)));
   }
+
+  // The website itself (homepage only): lets Google show "Technoviz Automation" as the site name
+  if (page.path === "/") tags.push(jsonLd(webSite(), { keep: true }));
+
+  // Home › Section › Page trail for every other indexable page
+  const crumbs = !page.noindex && breadcrumbs(page);
+  if (crumbs) tags.push(jsonLd(crumbs, { keep: true }));
 
   // Google event listing for the next masterclass; left out once it is over
   if (page.path === MASTERCLASS_PATH && new Date(MASTERCLASS_EVENT.endDate) > new Date()) {
@@ -279,6 +279,66 @@ function headTags(page) {
 }
 
 const MASTERCLASS_PATH = "/Smart-Manufacturing-AI-Masterclass";
+
+// The company, as a reference to the Organization block in index.html (same @id), with its
+// name and URL repeated so each block also works on its own
+const organizationRef = () => ({ "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL });
+
+const webSite = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: `${SITE_URL}/`,
+  name: SITE_NAME,
+  alternateName: ["Technoviz", "Technoviz Automation Solutions"],
+  inLanguage: "en-IN",
+  publisher: { "@id": ORG_ID },
+});
+
+const blogPosting = (post, url, description, image) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description,
+  image,
+  // Posts are signed by the company unless a person's name is given
+  author: !post.author || post.author === SITE_NAME ? organizationRef() : { "@type": "Person", name: post.author },
+  publisher: { ...organizationRef(), logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
+  datePublished: post.publish_date,
+  ...(post.tags && post.tags.length ? { keywords: post.tags.map((t) => String(t).trim()).join(", ") } : {}),
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  isPartOf: { "@id": WEBSITE_ID },
+});
+
+// Short page name for breadcrumbs: the part of the title before " | ", " – " or " - "
+const shortName = (title = "", cutDash = false) => {
+  const name = title.split(" | ")[0];
+  return cutDash ? name.split(/ [–-] /)[0] : name;
+};
+
+const SECTIONS = { services: "Services", products: "Products", blogs: "Blog" };
+
+function breadcrumbs(page) {
+  const path = page.path || "";
+  if (!path || path === "/" || page.title === NOT_FOUND.title) return null;
+  const [, section, slug] = path.split("/");
+  const items = [{ name: "Home", url: `${SITE_URL}/` }];
+  const key = section && section.toLowerCase();
+  if (SECTIONS[key]) {
+    items.push({ name: SECTIONS[key], url: `${SITE_URL}/${key}` });
+    if (slug) {
+      const name = page.post?.title || page.localPost?.title || shortName(page.title, key !== "blogs");
+      items.push({ name, url: `${SITE_URL}${path}` });
+    }
+  } else {
+    items.push({ name: shortName(page.title, true), url: `${SITE_URL}${path}` });
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
+  };
+}
 
 const masterclassEvent = (url, description) => ({
   "@context": "https://schema.org",
@@ -292,7 +352,7 @@ const masterclassEvent = (url, description) => ({
   location: { "@type": "VirtualLocation", url },
   image: [DEFAULT_IMAGE],
   inLanguage: "en-IN",
-  organizer: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  organizer: organizationRef(),
   performer: { "@type": "Person", name: "Kapil Khurana" },
   offers: {
     "@type": "Offer",

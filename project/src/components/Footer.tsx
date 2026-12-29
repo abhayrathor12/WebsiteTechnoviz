@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4 font-poppins">Quick Links</h3>
             <ul className="space-y-2 text-sm">
-              {['Services', 'Products', 'Case Studies', 'Blogs', 'Company', 'Careers', 'Contact'].map((link) => (
+              {['Services', 'Products', 'Case Studies', 'Blogs', 'Company', 'Contact'].map((link) => (
                 <li key={link}>
                   <Link
                     to={`/${link.toLowerCase().replace(' ', '-')}`}
