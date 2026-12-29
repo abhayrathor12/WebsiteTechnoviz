@@ -16,7 +16,7 @@ export const blogPosts: BlogPost[] = [
     id: '1',
     title: 'Industrial Communication Skills',
     slug: 'industrial-communication-skills',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'In the world of industrial operations, communication is the cornerstone of efficiency and success.',
     body: `
 In the world of industrial operations, communication is the cornerstone of efficiency and success. At Technoviz Automation, we understand the critical role of effective communication in everyday operations and in fostering a safe and innovative culture. This blog explores the essence of industrial communication skills and how Technoviz Automation is leading the way in enhancing these skills across the sector.
@@ -58,7 +58,7 @@ To see how machines and systems communicate on the shop floor, explore our <a hr
     id: '2',
     title: 'Industrial IoT Business Models: A Journey into Innovation',
     slug: 'industrial-iot-business-models',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'Today, we undertake an exciting journey into Industrial Internet of Things and its business models.',
     body: `
 Today, we undertake an exciting journey into Industrial Internet of Things (IIoT) business models. We’ll unravel the intricacies of IIoT, explore its transformative potential, and dissect the various business models driving innovation in industrial settings.
@@ -100,7 +100,7 @@ Embracing IIoT business models enables organisations to unlock new revenue strea
     id: '4',
     title: 'Enhance Operational Efficiency and Safety with Smart Alarm Management in SCADA Systems',
     slug: 'smart-alarm-management-scada',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'SCADA alarm management enhances both safety and efficiency in industrial automation.',
     body: `
 SCADA systems monitor and control industrial processes. Alarm management ensures prompt identification of critical events.
@@ -137,7 +137,7 @@ To learn more, read <a href="/blogs/plc-scada-and-iiot-understanding-their-roles
     id: '5',
     title: 'How Using IIoT Has Amplified the Lighting Control',
     slug: 'iiot-amplified-lighting-control',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'Industries seek innovative solutions to enhance safety and operational efficiency with IIoT lighting control.',
     body: `
 IIoT adds intelligence to lighting control, enhancing safety and efficiency.
@@ -175,7 +175,7 @@ IIoT transforms industrial lightning control, protecting personnel and infrastru
     id: '6',
     title: 'Industrial Energy Management System: A Complete Guide to Energy Monitoring',
     slug: 'energy-management-system-efficiency',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'What an industrial energy management system is, what it should measure, how it connects to your plant and how energy monitoring cuts costs.',
     body: `
 Energy is one of the biggest running costs in any factory, yet most plants still manage it with one number, the monthly electricity bill. The bill tells you how much you spent. It does not tell you which machine used the most power, when demand jumped, or how much energy was wasted while production was stopped.
@@ -304,7 +304,7 @@ Technoviz Automation designs and installs energy monitoring for factories, from 
     id: '7',
     title: 'Challenges in Implementing Industry 4.0',
     slug: 'challenges-in-industry-4-0',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'Implementing Industry 4.0 in India poses several challenges that must be addressed.',
     body: `
 Implementing Industry 4.0 technologies in India presents unique challenges, from infrastructure limitations to workforce skill gaps. Understanding these hurdles is key to successful adoption.
@@ -348,7 +348,7 @@ While challenges exist, with strategic planning and support from experts like Te
     id: '8',
     title: 'Transformation Industry 3.0 to Industry 4.0',
     slug: 'transformation-industry-3-to-4',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'Industry 3.0 was characterised by automation, while Industry 4.0 integrates advanced technologies.',
     body: `
 The transition from Industry 3.0 (automation era) to Industry 4.0 (smart, connected era) marks a profound shift in manufacturing and industrial operations.
@@ -389,7 +389,7 @@ Technoviz Automation guides industries through this transformation, bridging the
     id: '9',
     title: 'Industry 4.0',
     slug: 'industry-4-0',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'Industry 4.0 refers to the fourth industrial revolution integrating advanced technologies.',
     body: `
 Industry 4.0, the fourth industrial revolution, is reshaping manufacturing through the fusion of physical and digital technologies.
@@ -427,7 +427,7 @@ Embracing Industry 4.0 with Technoviz Automation's expertise positions businesse
     id: '10',
     title: 'Future of IIoT in India',
     slug: 'future-of-iiot-in-india',
-    author: 'Technoviz Automation',
+    author: 'Kapil Khurana',
     excerpt: 'The Industrial Internet of Things (IIoT) is a rapidly growing technology in India.',
     body: `
 The future of Industrial Internet of Things (IIoT) in India is bright, driven by government initiatives, growing industries, and technological advancements.

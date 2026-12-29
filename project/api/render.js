@@ -24,6 +24,7 @@ import {
   withBrand,
 } from "../src/seo/pages.js";
 import { pickRelated } from "../src/seo/related.js";
+import { getAuthor } from "../src/seo/authors.js";
 
 const API_TIMEOUT_MS = 5000;
 
@@ -205,7 +206,7 @@ async function resolvePage(path) {
         description: local.description,
         path: `/blogs/${slug}`,
         type: "article",
-        localPost: { title: local.title, publish_date: local.date, author: SITE_NAME, tags: local.tags },
+        localPost: { title: local.title, publish_date: local.date, author: local.author || SITE_NAME, tags: local.tags },
       };
 
     try {
@@ -295,14 +296,31 @@ const webSite = () => ({
   publisher: { "@id": ORG_ID },
 });
 
+// The post's author for structured data: a known author (src/seo/authors.js) as a Person who
+// works for the company, the company itself, or just the name as written
+function authorData(name) {
+  const author = getAuthor(name);
+  if (author)
+    return {
+      "@type": "Person",
+      name: author.name,
+      jobTitle: author.role,
+      description: author.bio,
+      image: `${SITE_URL}${author.image}`,
+      worksFor: organizationRef(),
+      ...(author.profiles.length ? { sameAs: author.profiles } : {}),
+    };
+  if (!name || name === SITE_NAME) return organizationRef();
+  return { "@type": "Person", name };
+}
+
 const blogPosting = (post, url, description, image) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: post.title,
   description,
   image,
-  // Posts are signed by the company unless a person's name is given
-  author: !post.author || post.author === SITE_NAME ? organizationRef() : { "@type": "Person", name: post.author },
+  author: authorData(post.author),
   publisher: { ...organizationRef(), logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
   datePublished: post.publish_date,
   ...(post.tags && post.tags.length ? { keywords: post.tags.map((t) => String(t).trim()).join(", ") } : {}),
@@ -367,6 +385,25 @@ const masterclassEvent = (url, description) => ({
 const jsonLd = (data, { keep = false } = {}) =>
   `<script${keep ? "" : " data-default-seo"} type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
+function bylineHtml(name) {
+  const author = getAuthor(name);
+  return author ? `By ${escapeHtml(author.name)}, ${escapeHtml(author.role)}, ${SITE_NAME}` : escapeHtml(name);
+}
+
+function authorBoxHtml(name) {
+  const author = getAuthor(name);
+  if (!author) return "";
+  const links = author.profiles
+    .map((url) => ` <a href="${escapeHtml(url)}" rel="noopener">${url.includes("linkedin.") ? "LinkedIn" : "Profile"}</a>`)
+    .join("");
+  return `<section class="ssr-author">
+  <img src="${escapeHtml(author.image)}" alt="${escapeHtml(author.name)}" width="96" height="96" />
+  <div><h2>About the author: ${escapeHtml(author.name)}</h2>
+  <p class="ssr-meta">${escapeHtml(author.role)}, ${SITE_NAME}</p>
+  <p>${escapeHtml(author.bio)}${links}</p></div>
+</section>`;
+}
+
 function relatedHtml(related) {
   if (!related || !related.length) return "";
   const items = related
@@ -391,11 +428,12 @@ function mainContent(page) {
   if (page.post) {
     const post = page.post;
     return `<article class="ssr">
-  <p class="ssr-meta">${escapeHtml(formatDate(post.publish_date))} · ${escapeHtml(post.author)}</p>
+  <p class="ssr-meta">${escapeHtml(formatDate(post.publish_date))} · ${bylineHtml(post.author)}</p>
   <h1>${escapeHtml(post.title)}</h1>
   <p class="ssr-lead">${escapeHtml(post.excerpt)}</p>
   ${post.featured_image ? `<img src="${escapeHtml(post.featured_image)}" alt="${escapeHtml(post.title)}" width="1200" height="630" />` : ""}
   ${bodyToHtml(post.body)}
+  ${authorBoxHtml(post.author)}
   ${relatedHtml(page.related)}
   <p><a href="/blogs">More articles from ${SITE_NAME}</a></p>
 </article>`;
@@ -428,6 +466,9 @@ const SSR_STYLE = `<style data-default-seo>
       .ssr-meta{color:#6b7280;font-size:.9rem}
       .ssr-lead{font-size:1.15rem;color:#4b5563}
       .ssr ul{padding-left:1.25rem;list-style:disc}
+      .ssr-author{display:flex;gap:20px;align-items:flex-start;margin-top:40px;padding:20px;border:1px solid #e5e7eb;border-radius:12px}
+      .ssr-author img{width:96px;height:96px;border-radius:50%;margin:0;object-fit:cover}
+      .ssr-author h2{margin:0;font-size:1.25rem}
       .ssr-related{margin-top:40px;padding-top:16px;border-top:1px solid #e5e7eb}
     </style>`;
 

@@ -21,6 +21,7 @@ import { blogPosts as mockBlogPosts } from "../data/singlepageblogdata";
 import { fetchBlogs, fetchBlogBySlug, BlogPost } from "../data/blogAPI";
 import { pickRelated } from "../seo/related.js";
 import { ORG_ID, WEBSITE_ID } from "../seo/pages.js";
+import { getAuthor } from "../seo/authors.js";
 
 // --------------------
 // Helper: Parse content (unchanged from your original)
@@ -297,6 +298,8 @@ const SingleBlogPage = () => {
     );
   }
 
+  const author = getAuthor(blogPost.author);
+
   return (
     <>
       <SEO
@@ -315,8 +318,17 @@ const SingleBlogPage = () => {
             description: blogPost.seo_description || blogPost.excerpt,
             image: blogPost.featured_image,
             // Same data as the server copy in api/render.js (blogPosting)
-            author:
-              !blogPost.author || blogPost.author === "Technoviz Automation"
+            author: author
+              ? {
+                  "@type": "Person",
+                  name: author.name,
+                  jobTitle: author.role,
+                  description: author.bio,
+                  image: `${SITE_URL}${author.image}`,
+                  worksFor: { "@type": "Organization", "@id": ORG_ID, name: "Technoviz Automation", url: SITE_URL },
+                  ...(author.profiles.length ? { sameAs: author.profiles } : {}),
+                }
+              : !blogPost.author || blogPost.author === "Technoviz Automation"
                 ? { "@type": "Organization", "@id": ORG_ID, name: "Technoviz Automation", url: SITE_URL }
                 : { "@type": "Person", name: blogPost.author },
             publisher: {
@@ -368,8 +380,12 @@ const SingleBlogPage = () => {
                     {formatDate(blogPost.publish_date)}
                   </div>
                   <div className="flex items-center bg-gray-50 px-3 py-2 rounded-lg">
-                    <User className="w-4 h-4 mr-2 text-[#203f78]" />
-                    {blogPost.author}
+                    {author ? (
+                      <img src={author.image} alt={author.name} width={24} height={24} className="w-6 h-6 rounded-full object-cover mr-2" />
+                    ) : (
+                      <User className="w-4 h-4 mr-2 text-[#203f78]" />
+                    )}
+                    {author ? `By ${author.name}` : blogPost.author}
                   </div>
                   <div className="flex items-center bg-gray-50 px-3 py-2 rounded-lg">
                     <BookOpen className="w-4 h-4 mr-2 text-[#203f78]" />
@@ -421,6 +437,30 @@ const SingleBlogPage = () => {
                 <article className="blog-body prose prose-xl max-w-none">
                   <div className="space-y-6">{parseContent(blogPost.body)}</div>
                 </article>
+
+                {/* About the author */}
+                {author && (
+                  <section className="mt-12 flex flex-col sm:flex-row gap-6 items-start bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                    <img
+                      src={author.image}
+                      alt={author.name}
+                      width={96}
+                      height={96}
+                      loading="lazy"
+                      className="w-24 h-24 rounded-full object-cover shrink-0"
+                    />
+                    <div>
+                      <h2 className="text-xl font-bold text-[#203f78]">About the author: {author.name}</h2>
+                      <p className="text-sm font-semibold text-[#ddaf26] mt-1">{author.role}, Technoviz Automation</p>
+                      <p className="text-gray-700 leading-relaxed mt-3">{author.bio}</p>
+                      {author.profiles.map((url) => (
+                        <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 mr-4 text-[#203f78] font-semibold underline hover:text-[#ddaf26]">
+                          {url.includes("linkedin.") ? "LinkedIn" : "Profile"}
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                )}
               </div>
             </div>
 

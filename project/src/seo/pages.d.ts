@@ -10,6 +10,7 @@ export interface LocalBlogMeta {
   description: string;
   date: string;
   tags?: string[];
+  author?: string;
 }
 
 export const MASTERCLASS_EVENT: {
