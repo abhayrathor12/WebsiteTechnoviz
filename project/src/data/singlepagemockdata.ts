@@ -415,6 +415,7 @@ export const products: Product[] = [
     id: 'immersix',
     icon: Box,
     name: 'Immersix (AR/VR Training)',
+    headline: 'Immersix – AR/VR Training for Manufacturing',
     slug: 'immersix',
     tagline:
       'Transform workforce training with immersive AR/VR-powered modules that boost engagement, skills, and knowledge retention effectively.',
@@ -458,11 +459,80 @@ The platform supports customizable modules across industries, enabling organizat
       'Construction workforce upskilling',
       'Corporate learning & onboarding',
     ],
+
+    content_sections: [
+      {
+        heading: 'What is AR/VR training for manufacturing?',
+        paragraphs: [
+          'AR/VR training lets operators and technicians learn on realistic 3D versions of your machines and processes. In virtual reality (VR) they practise procedures in a safe simulation before touching real equipment. In augmented reality (AR) step-by-step instructions appear on top of the real machine while they work.',
+          'Immersix brings both together, so new staff learn faster, mistakes happen in the simulation instead of on the line, and experienced people spend less time repeating the same training.',
+        ],
+      },
+      {
+        heading: 'What Immersix includes',
+        bullets: [
+          'VR simulations of machines, procedures and safety scenarios',
+          'AR step-by-step guidance for operation and maintenance tasks',
+          'Remote expert support, where a senior engineer guides a technician live through AR',
+          'Digital work instructions that replace paper manuals',
+          'Progress tracking and performance analytics for every trainee',
+        ],
+      },
+      {
+        heading: 'Ready-made or custom training modules',
+        paragraphs: [
+          'Start quickly with ready-made modules for common industrial training topics, or have custom modules built around your own machines, layouts and procedures, so trainees practise exactly what they will do on your shop floor.',
+        ],
+      },
+      {
+        heading: 'Works on headsets, phones and tablets',
+        paragraphs: [
+          'Immersix runs on VR headsets such as Meta Quest, on mixed reality headsets such as Microsoft HoloLens, and as AR on everyday phones and tablets, so you can choose the device that fits each task and budget.',
+        ],
+      },
+      {
+        heading: 'How immersive training reduces downtime',
+        bullets: [
+          'Faster onboarding of new operators',
+          'Less dependence on a few senior experts',
+          'Quicker troubleshooting with AR guidance and remote support',
+          'Safer training for high-risk tasks, with no risk to people or machines',
+          'The same training quality for every batch and shift',
+        ],
+        links: [
+          { to: '/blogs/improving-workforce-skills-and-reducing-downtime-with-immersive-ar-vr-training', label: 'Read how immersive AR/VR training improved skills and reduced downtime' },
+          { to: '/blogs/from-reactive-to-proactive-how-smart-manufacturers-reduce-unplanned-downtime', label: 'Read how smart manufacturers reduce unplanned downtime' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is Immersix?',
+        a: 'Immersix is an AR/VR training platform for manufacturing. Trainees practise on VR simulations of real machines and get AR step-by-step guidance on the shop floor, with progress tracking for every trainee.',
+      },
+      {
+        q: 'Which devices does Immersix support?',
+        a: 'Immersix runs on VR headsets such as Meta Quest, mixed reality headsets such as Microsoft HoloLens, and on phones and tablets for AR.',
+      },
+      {
+        q: 'Can training be built for our own machines?',
+        a: 'Yes. You can use ready-made modules or have custom modules built around your own machines, layouts and procedures.',
+      },
+      {
+        q: 'Does Immersix support remote expert help?',
+        a: 'Yes. A remote expert can guide a technician live through AR, so problems are solved without waiting for a specialist to travel to the plant.',
+      },
+      {
+        q: 'What is the difference between AR and VR training?',
+        a: 'VR places the trainee in a fully virtual 3D simulation, ideal for practising before touching real equipment. AR adds digital instructions on top of the real machine, ideal for guidance during actual operation and maintenance.',
+      },
+    ],
   },
   {
     id: 'utility360',
     icon: Cpu,
     name: 'Utility360',
+    headline: 'Utility360 – Utility Monitoring & Control System',
     slug: 'utility360',
     tagline:
       'Comprehensive utility monitoring platform delivering predictive insights, smart tracking, remote access, and energy optimization daily.',
@@ -513,13 +583,79 @@ Designed for scalability, Utility360 adapts to industrial plants, commercial com
 
     content_sections: [
       {
+        heading: 'What is utility monitoring and control?',
+        paragraphs: [
+          'Utilities such as lighting, pumps, compressors, chillers and HVAC keep a factory running, but they are usually checked by hand and often run when nobody needs them. Utility monitoring and control means watching these systems live from one screen and switching or scheduling them automatically, so problems are caught early and energy is not wasted.',
+          'Utility360 brings all your utility equipment onto one dashboard. Operators and maintenance teams can see how every system is running, get alerts the moment something goes wrong and control equipment from anywhere.',
+        ],
+      },
+      {
+        heading: 'What Utility360 monitors and controls',
+        bullets: [
+          'Lighting control by area, so each zone is switched on only when it is needed',
+          'Motor control, with start, stop and status for connected motors',
+          'Pumps, compressors, chillers and HVAC systems, with live running status and parameters',
+          'Schedules that switch equipment on and off automatically by time, shift or day',
+          'Instant alerts for abnormal conditions such as trips, high temperature or unusual running',
+          'Predictive maintenance insights that flag equipment before it fails',
+          'Remote monitoring and control from a PC or mobile phone',
+        ],
+      },
+      {
+        heading: 'Works with your existing equipment',
+        paragraphs: [
+          'Utility360 connects over Modbus RTU and Modbus TCP and reads data from PLCs, IoT gateways, energy meters and sub-meters. It works alongside your existing PLC and SCADA systems, so you can add monitoring and control without replacing the equipment you already have.',
+        ],
+      },
+      {
+        heading: 'Cloud or on-premise',
+        paragraphs: [
+          'Run Utility360 in the cloud for access from any site and any device, or install it on a server at your plant when data must stay on your premises. Multi-site companies can manage the utilities of every plant from one dashboard.',
+        ],
+      },
+      {
+        heading: 'How Utility360 cuts utility costs and downtime',
+        bullets: [
+          'Stop lights, motors and compressors running in empty areas or after production ends',
+          'Catch faults early with live alerts instead of waiting for the next manual round',
+          'Plan maintenance from real running data and avoid unexpected breakdowns',
+          'Reduce the time spent walking the plant to check readings by hand',
+        ],
+        links: [
+          { to: '/blogs/smart-utility-monitoring-and-control-with-utility360-in-manufacturing', label: 'Read how a factory used Utility360 for smart utility monitoring and control' },
+        ],
+      },
+      {
         heading: 'Utility360 or SmartEMS: which do you need?',
         paragraphs: [
           'Utility360 monitors your utilities and also controls them: lighting control by area, motor control and scheduling, alongside live tracking and predictive maintenance. If you only need to measure and report energy use, with kWh, power factor, maximum demand alerts and CO₂ reports, SmartEMS is the energy monitoring system built for that.',
         ],
         links: [
           { to: '/products/smart-ems', label: 'See SmartEMS for industrial energy monitoring' },
+          { to: '/blogs/energy-management-system-efficiency', label: 'Read the complete guide to industrial energy management systems' },
         ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is Utility360?',
+        a: 'Utility360 is a utility monitoring and control system for factories and buildings. It shows the live status of lighting, motors, pumps, compressors, chillers and HVAC on one dashboard, sends alerts when something goes wrong and lets you control and schedule equipment remotely.',
+      },
+      {
+        q: 'Can Utility360 control lighting and motors?',
+        a: 'Yes. Utility360 supports lighting control by area, motor control and automatic schedules, so equipment runs only when it is needed.',
+      },
+      {
+        q: 'Does Utility360 work with my existing PLCs and meters?',
+        a: 'Yes. It connects over Modbus RTU and Modbus TCP and reads data from PLCs, IoT gateways, energy meters and sub-meters, and it works alongside existing SCADA systems.',
+      },
+      {
+        q: 'Is Utility360 available on-premise?',
+        a: 'Yes. Utility360 is available as a cloud solution and as an on-premise installation on your own server.',
+      },
+      {
+        q: 'What is the difference between Utility360 and SmartEMS?',
+        a: 'SmartEMS monitors and reports energy use, such as kWh, power factor, maximum demand and CO₂. Utility360 monitors your utility equipment and also controls it, with lighting control by area, motor control and scheduling.',
       },
     ],
   },
@@ -527,6 +663,7 @@ Designed for scalability, Utility360 adapts to industrial plants, commercial com
     id: 'digital-checksheet',
     icon: ClipboardCheck,
     name: 'Digital Checksheet',
+    headline: 'Digital Checksheet – Paperless Quality Inspection',
     slug: 'digital-checksheet',
     tagline:
       'Streamline inspections with AI-powered, paperless quality checksheets enabling automation, compliance reporting, and real-time monitoring.',
@@ -572,6 +709,78 @@ With customizable templates and automated notifications, Digital Checksheet ensu
       'Automotive quality inspections',
       'Pharmaceutical compliance reporting',
       'Construction site quality assurance',
+    ],
+
+    content_sections: [
+      {
+        heading: 'What is a digital checksheet?',
+        paragraphs: [
+          'A digital checksheet is a paper inspection checklist turned into a digital form. Operators fill it in on a tablet, phone or shop-floor PC while they inspect, and every entry is saved instantly with the date, time, shift, machine and operator name.',
+          'Because results are recorded as the check happens, supervisors see failed checks straight away instead of hours or days later when the paper sheets are collected.',
+        ],
+      },
+      {
+        heading: 'What you can do with Digital Checksheet',
+        bullets: [
+          'Convert your existing paper checklists into standard digital forms',
+          'Read values automatically from machines and sensors, with manual entry for visual checks',
+          'Attach photos of defects to an inspection',
+          'Record defect codes and remarks for every failed check',
+          'Operator sign-off and supervisor approval for each checksheet',
+          'Instant alerts to supervisors when a check fails',
+          'Daily and monthly reports that export to Excel and PDF',
+          'A full history of every inspection for traceability and audits',
+        ],
+      },
+      {
+        heading: 'Use it on any device, even offline',
+        paragraphs: [
+          'Digital Checksheet runs on tablets, mobile phones and shop-floor PCs. It also works offline, so inspections can continue where the network is weak, and the data is synced as soon as the device is back online.',
+        ],
+      },
+      {
+        heading: 'Cloud or on-premise',
+        paragraphs: [
+          'Run Digital Checksheet in the cloud for access from every plant, or install it on a server at your site when quality data must stay on your premises.',
+        ],
+      },
+      {
+        heading: 'Why switch from paper checksheets',
+        bullets: [
+          'No more lost, unreadable or late paper sheets',
+          'Fewer data entry errors, as machine values are read automatically',
+          'Every operator and shift follows the same inspection steps',
+          'Faster root cause analysis with all defect data in one place',
+          'Audit-ready records available in seconds instead of searching files',
+        ],
+        links: [
+          { to: '/blogs/digitizing-quality-inspections-eliminating-paper-based-guesswork-in-modern-manufacturing', label: 'Read how to digitize quality inspections step by step' },
+          { to: '/blogs/quality-40-how-digital-technologies-support-better-manufacturing-quality', label: 'Read about Quality 4.0 and digital quality management' },
+          { to: '/products/vision-ai', label: 'See VisionAI for automatic visual inspection with cameras' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is a digital checksheet?',
+        a: 'A digital checksheet is a paper inspection checklist turned into a digital form. Operators record results on a tablet, phone or PC during the inspection, and each entry is saved instantly with the time, shift, machine and operator.',
+      },
+      {
+        q: 'Does Digital Checksheet work offline?',
+        a: 'Yes. Inspections can be filled in without a network connection, and the data syncs automatically when the device is back online.',
+      },
+      {
+        q: 'Can it read values from machines automatically?',
+        a: 'Yes. Digital Checksheet can read values directly from machines and sensors, while operators enter visual checks, defect codes, remarks and photos.',
+      },
+      {
+        q: 'Which devices does Digital Checksheet run on?',
+        a: 'It runs on tablets, mobile phones and shop-floor PCs, so you can place it at every inspection point.',
+      },
+      {
+        q: 'Can I export inspection reports?',
+        a: 'Yes. Reports export to Excel and PDF, and every inspection is stored with a full history for traceability and audits. It is available in the cloud or on-premise.',
+      },
     ],
   },
   {
@@ -825,6 +1034,7 @@ The platform also includes automated data collection, event logging, and report 
     id: 'vision-ai',
     icon: Check,
     name: 'VisionAI',
+    headline: 'VisionAI – AI Visual Inspection & Safety Monitoring',
     slug: 'vision-ai',
     tagline:
       'AI-powered vision system enabling automated defect detection, object recognition, and scalable high-speed industrial quality inspection.',
@@ -868,6 +1078,71 @@ From production lines to warehouse safety zones, VisionAI reduces human error, s
       'Oil & Gas and power plants',
       'Warehousing and logistics hubs',
       'Smart campuses and security facilities',
+    ],
+
+    content_sections: [
+      {
+        heading: 'What is AI visual inspection?',
+        paragraphs: [
+          'AI visual inspection uses cameras and artificial intelligence to check products and watch work areas automatically. Instead of a person looking at every part or every camera screen, the AI model analyses the video live and raises an alert the moment it sees a problem.',
+          'VisionAI uses this for two jobs in one system: quality inspection on the production line, and safety and security monitoring across the plant.',
+        ],
+      },
+      {
+        heading: 'What VisionAI detects',
+        bullets: [
+          'Product defects and anomalies on the production line',
+          'Part and component recognition, to check the right part is in the right place',
+          'PPE compliance, such as missing helmets, safety vests or gloves',
+          'Unauthorised people entering restricted areas',
+          'Safety breaches around machines and danger zones',
+        ],
+      },
+      {
+        heading: 'Works with your existing CCTV and IP cameras',
+        paragraphs: [
+          'VisionAI connects to the CCTV and IP cameras you already have, so you do not need to replace your camera network to add AI. New cameras can be added for inspection points that need a closer view.',
+        ],
+      },
+      {
+        heading: 'Instant alerts',
+        paragraphs: [
+          'When VisionAI detects a defect or a safety breach, it can alert your team by email, SMS, a siren or hooter on site, and on the web dashboard. Every event is saved with an image, so supervisors can review what happened and see trends over time.',
+        ],
+      },
+      {
+        heading: 'Cloud, on-premise or edge',
+        paragraphs: [
+          'VisionAI can run in the cloud, on a server at your plant, or on an edge device next to the cameras. Running on the edge keeps response times fast and video inside your plant.',
+        ],
+        links: [
+          { to: '/blogs/enhancing-operational-efficiency-with-visionai-image-processing-in-manufacturing', label: 'Read how VisionAI improves safety and operational efficiency' },
+          { to: '/blogs/quality-40-how-digital-technologies-support-better-manufacturing-quality', label: 'Read about Quality 4.0 and digital quality management' },
+          { to: '/products/digital-checksheet', label: 'See Digital Checksheet for paperless quality inspections' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is VisionAI?',
+        a: 'VisionAI is an AI vision system for factories. It analyses live camera video to detect product defects, check PPE, and spot unauthorised entry into restricted areas, and it alerts your team instantly.',
+      },
+      {
+        q: 'Can VisionAI use my existing CCTV cameras?',
+        a: 'Yes. VisionAI works with existing CCTV and IP cameras, so you can add AI detection without replacing your camera network.',
+      },
+      {
+        q: 'Can VisionAI detect PPE violations?',
+        a: 'Yes. VisionAI can detect when workers are missing PPE such as helmets, safety vests or gloves, and send an alert straight away.',
+      },
+      {
+        q: 'How does VisionAI send alerts?',
+        a: 'Alerts can be sent by email and SMS, shown on the web dashboard, and trigger a siren or hooter on site. Each event is saved with an image for review.',
+      },
+      {
+        q: 'Does VisionAI run on-premise?',
+        a: 'Yes. VisionAI can run in the cloud, on an on-premise server, or on an edge device close to the cameras.',
+      },
     ],
   },
 ];

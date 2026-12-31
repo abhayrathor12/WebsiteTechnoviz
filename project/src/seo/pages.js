@@ -177,16 +177,16 @@ export const SERVICE_SEO = {
 /** /products/:slug */
 export const PRODUCT_SEO = {
   "immersix": {
-    "title": "Immersix - AR/VR Training Solutions | Technoviz Automation",
-    "description": "Transform workforce training with immersive AR/VR-powered modules that boost engagement, skills, and knowledge retention effectively."
+    "title": "Immersix – AR/VR Training Software for Manufacturing",
+    "description": "Train operators with VR simulations and AR step-by-step guidance on Meta Quest, HoloLens, phones and tablets. Ready-made or custom modules, plus remote experts."
   },
   "utility360": {
-    "title": "Utility360 – Utility Monitoring Software for Factories",
-    "description": "Utility360 by Technoviz monitors your plant's utilities in real time, with smart tracking, predictive insights, remote access and energy optimisation."
+    "title": "Utility360 – Utility Monitoring & Control for Factories",
+    "description": "Monitor and control factory utilities from one dashboard: lighting by area, motors, pumps, compressors, chillers and HVAC, with scheduling and instant alerts."
   },
   "digital-checksheet": {
     "title": "Digital Checksheets – Paperless Quality Inspection Software",
-    "description": "Replace paper check sheets with digital checklists. Track defects in real time, standardise inspections and create audit-ready compliance reports."
+    "description": "Replace paper check sheets with digital checklists on tablets, phones or PCs, even offline. Read machine values, add defect photos, export Excel/PDF reports."
   },
   "smart-ems": {
     "title": "SmartEMS – Industrial Energy Monitoring & Management System",
@@ -197,8 +197,8 @@ export const PRODUCT_SEO = {
     "description": "Real-time OEE dashboard software that connects to any PLC, sensor or IoT gateway to track availability, performance, quality and downtime. Cloud or on-premise."
   },
   "vision-ai": {
-    "title": "VisionAI - AI Visual Inspection | Technoviz Automation",
-    "description": "AI-powered vision system enabling automated defect detection, object recognition, and scalable high-speed industrial quality inspection."
+    "title": "VisionAI – AI Visual Inspection & Safety Monitoring",
+    "description": "AI vision for factories: detect defects, PPE violations and unauthorised entry using your existing CCTV or IP cameras, with email, SMS and siren alerts."
   }
 };
 
