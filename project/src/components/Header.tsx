@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ArrowRight, BookOpen, UserCheck, Lightbulb, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -116,7 +116,9 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
+  // Timers live in refs so starting/stopping them does not re-render the menu
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const switchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [mobileDropdowns, setMobileDropdowns] = useState<{ [key: string]: boolean }>({});
   const location = useLocation();
   const phoneNumber = "+91-9999765380";
@@ -160,21 +162,49 @@ const Header: React.FC = () => {
     }
   };
 
+  // How long the menu stays open after the mouse leaves it, and how long the mouse must
+  // rest on another menu item before the open menu switches to it. The switch delay lets
+  // people move diagonally from "Services" down into its panel across "Solutions"
+  // without the panel changing under them.
+  const CLOSE_DELAY = 350;
+  const SWITCH_DELAY = 220;
+
+  const clearTimers = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (switchTimer.current) clearTimeout(switchTimer.current);
+    closeTimer.current = null;
+    switchTimer.current = null;
+  };
+
+  useEffect(() => clearTimers, []);
+
   const handleMouseEnter = (itemName: string) => {
-    if (hoverTimeout) clearTimeout(hoverTimeout);
     const key = itemName.toLowerCase();
-    if (megaMenuContent[key as keyof typeof megaMenuContent]) {
+    const hasMenu = Boolean(megaMenuContent[key as keyof typeof megaMenuContent]);
+    if (!hasMenu) {
+      // Passing over a plain link: let an open menu close on the normal delay
+      if (activeDropdown && !closeTimer.current) {
+        closeTimer.current = setTimeout(() => setActiveDropdown(null), CLOSE_DELAY);
+      }
+      return;
+    }
+    clearTimers();
+    if (!activeDropdown) {
       setActiveDropdown(key);
+    } else if (activeDropdown !== key) {
+      switchTimer.current = setTimeout(() => setActiveDropdown(key), SWITCH_DELAY);
     }
   };
 
   const handleMouseLeave = () => {
-    const timeout = setTimeout(() => setActiveDropdown(null), 150);
-    setHoverTimeout(timeout);
+    if (switchTimer.current) clearTimeout(switchTimer.current);
+    switchTimer.current = null;
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setActiveDropdown(null), CLOSE_DELAY);
   };
 
   const handleDropdownMouseEnter = () => {
-    if (hoverTimeout) clearTimeout(hoverTimeout);
+    clearTimers();
   };
 
   const toggleMobileDropdown = (itemName: string) => {
@@ -210,11 +240,12 @@ const Header: React.FC = () => {
     ].filter((group) => group.items.length > 0);
   };
 
-  const MegaMenu = ({ content }: { content: any }) => (
+  const renderMegaMenu = (key: string, content: any) => (
     <motion.div
+      key={key}
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
+      exit={{ opacity: 0, y: -10, transition: { duration: 0.1 } }}
       transition={{ duration: 0.2 }}
       className="absolute top-full left-0 right-0 bg-white shadow-2xl border-t-4 border-[#ddaf26] z-50 max-h-[80vh] overflow-y-auto"
       onMouseEnter={handleDropdownMouseEnter}
@@ -287,11 +318,11 @@ const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center space-x-3 xl:space-x-5 lg:mx-4">
+          <nav className="hidden lg:flex self-stretch items-stretch space-x-3 xl:space-x-5 lg:mx-4">
             {navItems.map((item) => (
               <div
                 key={item.name}
-                className="relative"
+                className="relative flex items-center"
                 onMouseEnter={() => handleMouseEnter(item.name)}
                 onMouseLeave={handleMouseLeave}
               >
@@ -379,7 +410,7 @@ const Header: React.FC = () => {
       {/* Mega Menu */}
       <AnimatePresence>
         {activeDropdown && megaMenuContent[activeDropdown as keyof typeof megaMenuContent] && (
-          <MegaMenu content={megaMenuContent[activeDropdown as keyof typeof megaMenuContent]} />
+          renderMegaMenu(activeDropdown, megaMenuContent[activeDropdown as keyof typeof megaMenuContent])
         )}
       </AnimatePresence>
 
